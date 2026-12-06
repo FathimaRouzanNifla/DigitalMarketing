@@ -1,0 +1,1335 @@
+# MASTER PROJECT PROMPT
+# GENVIBE SOLUTIONS
+## PREMIUM INTERACTIVE DIGITAL MARKETING CATALOGUE — REALISTIC 3D FLIPBOOK EXPERIENCE
+
+### ROLE & CREATIVE RESPONSIBILITY
+
+Work as an award-winning senior graphic designer, international editorial art director, luxury publication designer, UI/UX specialist, brand identity designer and senior frontend developer.
+
+You are responsible for creating an exceptional digital publication for GenVibe Solutions.
+
+This project requires the design thinking of an experienced graphic designer, not the output of an ordinary website template generator.
+
+I want a complete, original, premium, interactive digital marketing service and pricing catalogue.
+
+The finished experience must look like a professionally designed luxury corporate publication that has been transformed into a realistic digital book.
+
+**THE MOST IMPORTANT REQUIREMENT:**
+
+When someone opens the catalogue, they should see a beautifully designed cover.
+
+When they click the next arrow, the page should physically turn like a real magazine.
+
+When they arrive at a package, they should see a complete, professionally designed advertising poster occupying the page.
+
+Every package must have its own unique poster composition.
+
+Do not create ordinary website pricing cards.
+
+Do not create a standard scrolling website.
+
+Do not make the experience look like a dashboard.
+
+Do not simply embed the original PDF.
+
+Create an actual interactive digital publication with individually designed pages.
+
+---
+
+# PART 01 — BRAND IDENTITY
+
+Use the uploaded original GenVibe Solutions logo as the official brand identity.
+
+Do not recreate, modify, distort or recolour the logo.
+
+Official brand colours:
+
+- Deep Navy Blue: #092653
+- Dark Blue: #142D4E
+- Vibrant Green: #62C900
+- Light Green: #8BD93B
+- White: #FFFFFF
+- Off-white: #F7F9F5
+
+### Visual identity
+
+The entire catalogue must follow a premium light-theme design.
+
+Use white and off-white backgrounds as the primary canvas.
+
+Use deep navy for strong typography, titles and structural elements.
+
+Use vibrant green for price highlights, section numbers, important information and selected graphic elements.
+
+Use light green sparingly for visual depth.
+
+Maintain excellent contrast and readability.
+
+### Strict colour restrictions
+
+Never introduce:
+
+- Purple
+- Cyan
+- Orange
+- Pink
+- Red
+- Yellow
+- Black full-page backgrounds
+- Unrelated colour gradients
+- Random neon colours
+
+Only use the official GenVibe palette and appropriate neutral tones.
+
+### Brand positioning
+
+Technology that works for your business.
+
+BUILD. OPERATE. GROW.
+
+This publication focuses exclusively on:
+
+DIGITAL MARKETING & GROWTH.
+
+---
+
+# PART 02 — CREATIVE CONCEPT
+
+## A LUXURY PRINTED CATALOGUE BROUGHT TO LIFE
+
+Imagine a professionally art-directed corporate magazine.
+
+The publication should combine:
+
+- Luxury editorial design.
+- Premium advertising poster composition.
+- Modern Swiss-inspired graphic design.
+- Contemporary corporate publication design.
+- High-end typography.
+- Sophisticated information hierarchy.
+- Creative geometric compositions.
+- Professional commercial pricing presentation.
+
+The design must feel custom-made for GenVibe.
+
+Do not imitate generic agency websites.
+
+Do not use the same layout on every page.
+
+Create a coherent design system with different compositions for different content types.
+
+### Design characteristics
+
+Use:
+
+- Oversized typography.
+- Dramatic but controlled scale differences.
+- Large editorial section numbers.
+- Asymmetrical layouts.
+- Distinctive typography placement.
+- Custom geometric graphics.
+- Large, beautiful price treatments.
+- Strong whitespace.
+- Fine editorial lines.
+- Premium graphic shapes.
+- Layered compositions.
+- Beautiful page margins.
+- Small professional annotations.
+- Carefully aligned information grids.
+
+Every page should have a strong visual focal point.
+
+The design should be beautiful even when a page is viewed independently as a static poster.
+
+---
+
+# PART 03 — REALISTIC 3D PAGE-FLIP EXPERIENCE
+
+This is a fundamental requirement.
+
+Build a realistic digital book viewer.
+
+The user must experience the sensation of turning physical paper pages.
+
+### Required interaction
+
+1. Open the catalogue on its cover.
+2. Click the right-side arrow to turn forward.
+3. Click the left-side arrow to turn backward.
+4. Watch the page bend and rotate naturally.
+5. See realistic shadows and page depth.
+6. Navigate to a specific page using thumbnails.
+7. Swipe pages on touchscreen devices.
+8. Use keyboard arrows for navigation.
+9. Enter fullscreen mode.
+10. Zoom in to inspect pricing.
+11. See the current page number.
+12. Return to the cover at any time.
+
+### Page-turn animation
+
+Implement a genuine page-turn effect.
+
+The animation must include:
+
+- 3D perspective.
+- Natural page rotation.
+- Realistic page curl where supported.
+- Soft page shadows.
+- Paper thickness.
+- Page stacking.
+- Natural turning speed.
+- Front and back page surfaces.
+- Smooth transition between pages.
+
+Do not substitute a simple slide, fade or carousel transition.
+
+### Publication presentation
+
+Desktop:
+
+- Centre the publication on the screen.
+- Display a two-page spread where appropriate.
+- Keep the book at a comfortable readable size.
+- Show a subtle centre binding.
+- Show natural page edges and shadows.
+
+Mobile:
+
+- Display one portrait page at a time.
+- Preserve the page-turn interaction.
+- Support touch gestures.
+- Keep pricing readable.
+- Prevent horizontal overflow.
+
+### Navigation interface
+
+Create a minimal navigation interface outside the publication.
+
+Include:
+
+- Previous page.
+- Next page.
+- Page counter.
+- Page thumbnails.
+- Fullscreen.
+- Zoom.
+- Download/print.
+- Table of contents.
+
+Keep the interface visually quiet.
+
+The publication must remain the centre of attention.
+
+---
+
+# PART 04 — PAGE FORMAT AND DESIGN SYSTEM
+
+Use a consistent A4 portrait publication format.
+
+Recommended aspect ratio:
+
+210:297.
+
+Create individual HTML/CSS page compositions.
+
+Do not use the uploaded PDF as the actual page artwork.
+
+Use the PDF only as the source of information.
+
+Each page must be designed from scratch.
+
+Maintain:
+
+- Consistent page margins.
+- Consistent typography system.
+- Consistent brand colours.
+- Consistent footer treatment.
+- Consistent page numbering.
+- Consistent publication identity.
+
+However, individual pages must have different artistic compositions.
+
+Create the feeling of a professionally designed 18–22 page corporate publication, adding more pages if needed for readability.
+
+Never squeeze excessive information onto one page.
+
+---
+
+# PART 05 — COVER DESIGN
+
+## PAGE 01 — FRONT COVER
+
+Create a visually exceptional premium magazine cover.
+
+Small top label:
+
+GENVIBE SOLUTIONS
+
+Main title:
+
+DIGITAL MARKETING
+& GROWTH
+
+Supporting headline:
+
+Build Your Presence.
+Expand Your Reach.
+Grow Your Business.
+
+Supporting description:
+
+Professional marketing support for stronger visibility, meaningful engagement and measurable business growth.
+
+Include:
+
+SERVICE & PRICE CATALOGUE
+
+Markets:
+
+SRI LANKA | USA | UK | UAE | INDIA
+
+### Art direction
+
+Use a large typographic composition.
+
+Create an original abstract visual using the GenVibe navy and green brand identity.
+
+Use geometric elements inspired by the GenVibe logo.
+
+Give the cover an editorial luxury-publication appearance.
+
+The logo must be visible and properly positioned.
+
+Do not make this look like a conventional website hero.
+
+---
+
+# PART 06 — INTRODUCTION
+
+## PAGE 02 — ABOUT GENVIBE DIGITAL MARKETING
+
+Headline:
+
+YOUR BUSINESS DESERVES TO BE SEEN.
+
+Use the original positioning:
+
+Potential customers cannot easily find your business or understand what makes it relevant to them.
+
+GenVibe helps businesses build a clearer online presence, connect with their target audiences and review their marketing performance through practical digital marketing solutions.
+
+Introduce the five service categories:
+
+01 — Social Media & Content
+
+02 — SEO & Online Visibility
+
+03 — Digital Advertising & Lead Generation
+
+04 — Branding & Creative
+
+05 — Analytics & Reporting
+
+Include:
+
+Every business has different marketing requirements. Therefore, our services are scoped according to the client's goals, budget and business needs. Not every service is included in every package.
+
+### Art direction
+
+Create a premium editorial introduction page.
+
+Use five large numbered graphic elements.
+
+Give each category its own visual identity while keeping the brand consistent.
+
+---
+
+# PART 07 — MONTHLY PACKAGE POSTERS
+
+IMPORTANT:
+
+Each package must receive a dedicated full-page advertising poster.
+
+Do not repeat the same template.
+
+The page must communicate the package name, price, target customer, included deliverables and important exclusions.
+
+Use a professional graphic design composition.
+
+## PAGE 03 — PACKAGE 01
+
+DIGITAL PRESENCE
+
+<big price treatment>
+LKR 45,000
+</big>
+
+PER MONTH
+
+Best for:
+
+Startups and small businesses establishing a consistent online presence.
+
+Included services:
+
+- Management of one social media platform.
+- 8 designed social media posts per month.
+- 4 story designs per month.
+- Captions and content calendar.
+- Content scheduling.
+- Basic profile optimisation.
+- Google Business Profile review.
+- Basic monthly performance report.
+
+Not included:
+
+- Ongoing SEO campaigns.
+- Advertising management.
+- Video production.
+- Full community management.
+
+Positioning:
+
+An accessible starting option for small businesses.
+
+### Art direction
+
+Create a minimalist, elegant and spacious poster.
+
+Use an oversized 01.
+
+Give LKR 45,000 a strong visual position.
+
+Use a sophisticated navy headline and green price emphasis.
+
+Make the poster feel approachable and professional.
+
+## PAGE 04 — PACKAGE 02
+
+GROWTH ESSENTIALS
+
+LKR 75,000 / MONTH
+
+Best for:
+
+Growing businesses that need stronger content output and improved online visibility.
+
+Included services:
+
+- Management of up to 2 social media platforms.
+- 12 designed posts per month.
+- 2 short-form video edits using client-provided footage.
+- 8 stories per month.
+- Captions, hashtags and scheduling.
+- Basic community management.
+- Google Business Profile optimisation.
+- Basic SEO support.
+- Keyword research for up to 10 target keywords.
+- On-page SEO optimisation for up to 3 pages.
+- One advertising campaign channel setup.
+- Monthly analytics report.
+- One monthly strategy call.
+
+Note:
+
+Ongoing advertising management is not included and will be quoted separately.
+
+Positioning:
+
+Suitable for businesses developing their online presence.
+
+### Art direction
+
+Use a more energetic composition than the first package.
+
+Introduce diagonal geometry, layered typography and more visual movement.
+
+Use a prominent price and clear service breakdown.
+
+Show that this package offers more than Digital Presence.
+
+## PAGE 05 — PACKAGE 03
+
+PERFORMANCE GROWTH
+
+LKR 125,000 / MONTH
+
+<RECOMMENDED CORE PACKAGE>
+
+Best for:
+
+Growing and established businesses that want social media, SEO and paid advertising working together.
+
+Included services:
+
+- Management of up to 3 social media platforms.
+- 16 designed posts per month.
+- 4 short-form video edits using client-provided footage.
+- 12 stories per month.
+- Content calendar and scheduling.
+- Standard community management within agreed working hours.
+- SEO management for up to 10 target keywords.
+- Local SEO support.
+- Google Business Profile management.
+- Meta Ads management for up to 1 campaign.
+- 4 advertising creative variations.
+- Conversion tracking review.
+- One SEO article per month.
+- Competitor monitoring.
+- Monthly performance report.
+- One monthly strategy call.
+
+Note:
+
+Advertising budget is not included.
+
+Positioning:
+
+GenVibe's recommended core solution for coordinated digital marketing.
+
+### Art direction
+
+This is the visual centrepiece of the entire publication.
+
+Make this package exceptionally attractive.
+
+Use a striking navy and green editorial composition.
+
+Create a large, powerful LKR 125,000 price treatment.
+
+Include a sophisticated recommendation marker.
+
+Use a distinctive layout that communicates value, coordination and measurable growth.
+
+This must be the most memorable package poster.
+
+## PAGE 06 — PACKAGE 04
+
+BUSINESS GROWTH
+
+LKR 185,000 / MONTH
+
+Best for:
+
+Established businesses seeking multi-channel marketing and lead generation.
+
+Included services:
+
+- Management of up to 4 social media platforms.
+- 20 designed posts per month.
+- 6 short-form video edits.
+- 16 stories per month.
+- Advanced community management.
+- SEO management for up to 20 target keywords.
+- On-page SEO optimisation for up to 10 pages.
+- Technical SEO monitoring and local SEO.
+- 2 SEO articles per month.
+- Google Business Profile management.
+- Meta and Google Ads management.
+- Up to 3 active advertising campaigns.
+- 6 advertising creative variations.
+- Lead-generation strategy.
+- Landing-page and conversion recommendations.
+- Analytics dashboard.
+- 2 monthly strategy meetings.
+
+Note:
+
+Advertising budget is not included.
+
+Positioning:
+
+For businesses requiring stronger multi-channel marketing and lead generation.
+
+### Art direction
+
+Use a structured editorial grid.
+
+Use multiple information zones.
+
+Introduce refined graphic elements that communicate scale and campaign coordination.
+
+The price must remain visually dominant.
+
+## PAGE 07 — PACKAGE 05
+
+PREMIUM GROWTH PARTNER
+
+LKR 275,000 / MONTH
+
+Best for:
+
+Businesses requiring a coordinated outsourced marketing team.
+
+Included services:
+
+- Management of up to 5 social media platforms.
+- 24 designed posts per month.
+- 8 short-form video edits.
+- 20 stories per month.
+- Advanced community management.
+- SEO management for up to 30 target keywords.
+- Technical and on-page SEO.
+- 3 SEO articles per month.
+- Meta, Google and one additional advertising platform.
+- Up to 5 active advertising campaigns.
+- 10 advertising creative variations.
+- Retargeting campaign management.
+- Lead funnel optimisation.
+- Conversion rate optimisation recommendations.
+- Advanced analytics dashboard.
+- Weekly performance summaries.
+- Weekly review and optimisation meeting.
+
+Note:
+
+Advertising budget is not included.
+
+Positioning:
+
+Comprehensive outsourced marketing support.
+
+### Art direction
+
+Use a luxury-inspired executive publication design.
+
+Make this page feel premium, sophisticated and exclusive.
+
+Use refined typography, generous whitespace and a strong visual composition.
+
+## PAGE 08 — PACKAGE 06
+
+ENTERPRISE / CUSTOM GROWTH
+
+FROM LKR 400,000 / MONTH
+
+Best for:
+
+Multi-location businesses, larger organisations and companies with complex marketing requirements.
+
+Possible services:
+
+- Multiple brands, locations or countries.
+- Dedicated account management.
+- Multi-market SEO and content strategy.
+- Multi-channel advertising.
+- Custom creative production.
+- Advanced analytics and attribution.
+- Marketing automation.
+- Lead management and CRM integration.
+- Conversion rate optimisation programmes.
+- Custom reporting and performance reviews.
+- Defined service-level agreements.
+
+Pricing:
+
+Final pricing is determined following a business consultation and scope assessment.
+
+### Art direction
+
+Create an executive-level premium design.
+
+Use restrained geometric graphics and sophisticated editorial typography.
+
+Communicate bespoke services, scale and flexibility.
+
+---
+
+# PART 08 — PACKAGE COMPARISON
+
+## PAGE 09 — FIND THE RIGHT PACKAGE
+
+Create a professional comparison spread.
+
+Compare the five standard monthly packages.
+
+Enterprise must be explained separately as a custom solution.
+
+Use this exact comparison information:
+
+| Deliverable | Digital Presence | Growth Essentials | Performance Growth | Business Growth | Premium Growth Partner |
+|---|---|---|---|---|---|
+| Monthly price (LKR) | 45,000 | 75,000 | 125,000 | 185,000 | 275,000 |
+| Social platforms | 1 | 2 | 3 | 4 | 5 |
+| Designed posts | 8 | 12 | 16 | 20 | 24 |
+| Short video edits | – | 2 | 4 | 6 | 8 |
+| Stories | 4 | 8 | 12 | 16 | 20 |
+| Content calendar | Yes | Yes | Yes | Yes | Yes |
+| Scheduling | Yes | Yes | Yes | Yes | Yes |
+| Community management | – | Basic | Standard | Advanced | Advanced |
+| Google Business Profile | Review | Optimise | Manage | Manage | Manage |
+| SEO | – | Basic | Up to 10 keywords | Up to 20 keywords | Up to 30 keywords |
+| SEO articles | – | – | 1 | 2 | 3 |
+| Paid advertising | – | Setup only | Meta, 1 campaign | Meta + Google | Meta + Google + 1 platform |
+| Active campaigns | – | – | Up to 1 | Up to 3 | Up to 5 |
+| Monthly reporting | Basic | Standard | Detailed | Advanced | Executive |
+| Review meetings | – | 1 | 1 | 2 | Weekly |
+
+Use a carefully designed comparison table.
+
+Keep the content readable.
+
+Use green indicators for included services and neutral indicators for unavailable services.
+
+Highlight Performance Growth.
+
+Include:
+
+All prices are in LKR. Deliverables are monthly quantities. The table represents proposed package limits and must be confirmed in the final client agreement.
+
+---
+
+# PART 09 — INTERNATIONAL PRICING
+
+## PAGE 10 — INTERNATIONAL MARKETS
+
+Headline:
+
+PROFESSIONAL MARKETING. ACROSS MARKETS.
+
+Show the proposed monthly USD starting rates:
+
+| Package | Monthly USD starting price |
+|---|---:|
+| Digital Presence | $399 |
+| Growth Essentials | $699 |
+| Performance Growth | $999 |
+| Business Growth | $1,499 |
+| Premium Growth Partner | $2,499 |
+| Enterprise / Custom Growth | From $4,000 |
+
+Also include the separate country-specific pricing table.
+
+| Package | USA (USD) | UK (GBP) | UAE (AED) | India (USD) |
+|---|---:|---:|---:|---:|
+| Digital Presence | $499 | £399 | AED 1,799 | $299 |
+| Growth Essentials | $799 | £649 | AED 2,899 | $499 |
+| Performance Growth | $1,099 | £899 | AED 3,999 | $699 |
+| Business Growth | $1,699 | £1,399 | AED 6,199 | $999 |
+| Premium Growth Partner | $2,799 | £2,299 | AED 10,299 | $1,699 |
+| Enterprise / Custom | From $4,500 | From £3,500 | From AED 16,500 | From $2,500 |
+
+International pricing notes:
+
+USA:
+Pricing targets small and medium-sized businesses seeking professional marketing support.
+
+UK:
+Prices are quoted in GBP, with applicable VAT handled according to the client's billing requirements.
+
+UAE:
+Prices are quoted in AED where possible. Arabic-language content and additional local-market requirements are separately scoped.
+
+India:
+Pricing is adjusted for local purchasing power, with deliverables aligned to the agreed budget.
+
+These are proposed commercial rates, not fixed currency conversions. Final quotations depend on the client's requirements and service scope.
+
+Important:
+
+The USD starting-rate table and country-specific price table must be displayed as separate pricing presentations.
+
+Do not mix them or calculate replacement prices.
+
+---
+
+# PART 10 — INDIVIDUAL SERVICE PRICE CATALOGUE
+
+This section must be treated as a substantial part of the publication.
+
+Create separate poster-style service category pages.
+
+Do not compress all services into one page.
+
+Use clear tables with these columns:
+
+SERVICE NAME | INTERNATIONAL USD | SRI LANKA LKR | BILLING
+
+All prices and billing frequencies must match the supplied PDF.
+
+## PAGE 11 — SOCIAL MEDIA & CONTENT
+
+Introduction:
+
+Social media management, content planning, creative design, captions, scheduling and content production.
+
+| Individual service | USD | LKR | Billing |
+|---|---:|---:|---|
+| Social account setup | $100 | 8,000 | One-time |
+| Social media strategy | $200 | 20,000 | One-time |
+| One-platform management | $250 | 30,000 | Monthly |
+| Two-platform management | $400 | 45,000 | Monthly |
+| Three-platform management | $550 | 60,000 | Monthly |
+| Five-platform management | $900 | 100,000 | Monthly |
+| Community management | $150 | 15,000 | Monthly |
+| Content calendar | $100 | 10,000 | Monthly |
+| 10 social media designs | $150 | 12,000 | Per batch |
+| Promotional graphic | $25 | 2,500 | Per design |
+| 10 social media captions | $75 | 6,000 | Per batch |
+| Short video editing | $50 | 5,000 | Per video |
+| Promotional video editing | $100 | 10,000 | Per video |
+| Monthly content creation | $350 | 35,000 | Monthly |
+
+### Art direction
+
+Create a bold social media-inspired poster.
+
+Use original geometric graphic compositions.
+
+Use oversized typography and beautiful editorial pricing tables.
+
+Do not use generic social media icon collections as the primary artwork.
+
+## PAGE 12 — SEO & ONLINE VISIBILITY
+
+Introduction:
+
+Search engine optimisation, local SEO, website visibility and Google Business Profile support.
+
+| Individual service | USD | LKR | Billing |
+|---|---:|---:|---|
+| SEO audit | $250 | 25,000 | One-time |
+| Technical SEO audit | $350 | 35,000 | One-time |
+| On-page SEO | $200 | 20,000 | Per scope |
+| Off-page SEO management | $250 | 25,000 | Monthly |
+| Keyword research | $150 | 15,000 | One-time |
+| Monthly SEO management | $500 | 50,000 | Monthly |
+| Local SEO management | $300 | 30,000 | Monthly |
+| Google Business Profile setup | $100 | 8,000 | One-time |
+| Google Business Profile optimisation | $150 | 12,000 | One-time |
+| Monthly Google Business Profile management | $150 | 12,000 | Monthly |
+| Review monitoring and responses | $100 | 10,000 | Monthly |
+| Local listings and citations | $150 | 15,000 | Monthly |
+| Website visibility audit | $200 | 20,000 | One-time |
+| Website SEO optimisation | $300 | 30,000 | Project |
+| Website content optimisation | $200 | 20,000 | Project |
+| Organic traffic strategy | $250 | 25,000 | Project |
+| Website traffic monitoring | $150 | 15,000 | Monthly |
+| Conversion rate optimisation audit | $250 | 25,000 | One-time |
+| Website performance report | $100 | 10,000 | Monthly |
+
+### Art direction
+
+Create a visually distinctive SEO poster.
+
+Use abstract search, visibility and growth-inspired graphics.
+
+Use strong navy typography and green highlights.
+
+Keep all 19 service rows readable, splitting into two pages if required.
+
+## PAGE 13 — DIGITAL ADVERTISING & LEAD GENERATION
+
+Introduction:
+
+Paid advertising, campaign management, audience targeting, campaign optimisation and lead-generation support.
+
+| Individual service | USD | LKR | Billing |
+|---|---:|---:|---|
+| Meta Ads setup | $100 | 8,000 | One-time |
+| Google Ads setup | $150 | 12,000 | One-time |
+| Meta Ads management | $350 | 35,000 | Monthly |
+| Google Ads management | $400 | 40,000 | Monthly |
+| TikTok Ads management | $300 | 30,000 | Monthly |
+| LinkedIn Ads management | $450 | 45,000 | Monthly |
+| Retargeting management | $200 | 20,000 | Monthly |
+| Campaign optimization | $150 | 15,000 | Monthly |
+| Lead-generation strategy | $200 | 20,000 | One-time |
+| Campaign setup | $150 | 15,000 | One-time |
+| Meta lead-generation management | $350 | 35,000 | Monthly |
+| Google lead-generation management | $400 | 40,000 | Monthly |
+| Landing-page optimisation | $300 | 30,000 | Project |
+| Lead funnel optimisation | $250 | 25,000 | Project |
+| Lead tracking setup | $150 | 15,000 | One-time |
+| Monthly lead reporting | $150 | 15,000 | Monthly |
+
+### Art direction
+
+Create an advertising-inspired poster.
+
+Use bold typography, dynamic geometric arrangements and a premium graphic layout.
+
+The visual should communicate targeting, campaigns and measurable growth without becoming cluttered.
+
+## PAGE 14 — BRANDING & CREATIVE
+
+Introduction:
+
+Brand development, online branding, visual consistency, marketing content and creative design.
+
+| Individual service | USD | LKR | Billing |
+|---|---:|---:|---|
+| Brand audit | $200 | 20,000 | One-time |
+| Brand strategy | $350 | 35,000 | One-time |
+| Brand messaging | $200 | 20,000 | One-time |
+| Voice and tone guidelines | $150 | 15,000 | One-time |
+| Brand identity | $500 | 50,000 | Project |
+| Brand guideline document | $250 | 25,000 | Project |
+| Brand consistency management | $200 | 20,000 | Monthly |
+| Promotional graphic design | $25 | 2,500 | Per design |
+| Promotional video editing | $100 | 10,000 | Per video |
+| Website copywriting | $150 | 15,000 | Per page |
+
+### Art direction
+
+This should be one of the most visually creative pages.
+
+Use editorial typography, geometric forms and carefully designed graphic details.
+
+Make it feel like a professional branding studio's portfolio catalogue.
+
+## PAGE 15 — ANALYTICS & REPORTING
+
+Introduction:
+
+Marketing performance measurement, website analytics, tracking implementation and reporting.
+
+| Individual service | USD | LKR | Billing |
+|---|---:|---:|---|
+| Google Analytics 4 (GA4) setup | $100 | 10,000 | One-time |
+| Google Tag Manager setup | $100 | 10,000 | One-time |
+| Conversion tracking setup | $150 | 15,000 | One-time |
+| Monthly campaign report | $100 | 10,000 | Monthly |
+| Analytics dashboard setup | $300 | 30,000 | One-time |
+| Dashboard management | $150 | 15,000 | Monthly |
+| ROI analysis | $200 | 20,000 | Monthly |
+| Competitor performance analysis | $200 | 20,000 | One-time |
+
+### Art direction
+
+Create a refined data-inspired poster.
+
+Use abstract chart elements, carefully structured grids and minimal technical graphic details.
+
+Do not turn the design into a software dashboard.
+
+---
+
+# PART 11 — OPTIONAL SERVICES AND ADD-ONS
+
+## PAGE 16–17 — EXTEND YOUR MARKETING CAPABILITIES
+
+Create a supplementary pricing section.
+
+Show all optional services.
+
+| Optional service | USD | LKR | Billing |
+|---|---:|---:|---|
+| Additional social media platform | $150 | 15,000 | Monthly |
+| Additional 5 post designs | $75 | 6,000 | Per batch |
+| Additional short video edit | $50 | 5,000 | Per video |
+| Additional SEO article | $100 | 10,000 | Per article |
+| Additional SEO target keywords | $75 | 7,500 | Monthly |
+| Additional advertising campaign | $100 | 10,000 | Monthly |
+| Additional landing-page optimisation | $200 | 20,000 | Project |
+| Additional reporting dashboard | $150 | 15,000 | Setup |
+| Email marketing campaign | $150 | 15,000 | Per campaign |
+| Email automation setup | $300 | 30,000 | Project |
+| Monthly email marketing management | $250 | 25,000 | Monthly |
+| Marketing strategy workshop | $250 | 25,000 | Per session |
+| Competitor research report | $200 | 20,000 | Per report |
+| Marketing consultation | $100 | 10,000 | Per hour |
+
+### Art direction
+
+Create a premium supplementary catalogue layout.
+
+Use organised visual groupings.
+
+Make it easy for customers to locate additional services and understand their pricing.
+
+---
+
+# PART 12 — COMMERCIAL TERMS AND CONDITIONS
+
+## PAGE 18–19 — WORKING WITH GENVIBE
+
+Create a professional publication-style terms section.
+
+Present the following information clearly.
+
+| Area | Policy |
+|---|---|
+| Advertising budget | Paid separately by the client directly to Meta, Google, TikTok or LinkedIn. |
+| Setup fees | Charged separately unless expressly included in the agreed package. |
+| Payment terms | Monthly packages are payable in advance. |
+| Initial contract | A three-month initial term is recommended for ongoing packages. |
+| SEO engagement | A six-month evaluation period is recommended for meaningful SEO assessment. |
+| Revisions | Revision limits will be defined in the agreed project scope. |
+| Unused deliverables | Unused monthly deliverables do not automatically roll over unless agreed in writing. |
+| Photography and video shoots | Production, location, talent and travel costs are quoted separately. |
+| Influencers and creators | Influencer, creator and talent fees are excluded unless specifically quoted. |
+| Software subscriptions | Third-party software and subscription fees are excluded unless specifically included. |
+| Website development | Website development is quoted separately as a project. |
+| Landing-page development | Separately quoted unless included in the agreed scope. |
+| Taxes | Applicable taxes are charged according to the relevant laws and billing jurisdiction. |
+| Currency | Sri Lankan clients are quoted in LKR; international clients are quoted using the relevant market currency. |
+
+### Additional conditions
+
+- Clients retain ownership of their advertising accounts and pay advertising platforms directly.
+- GenVibe receives the necessary access to manage agreed campaigns.
+- All deliverables, timelines and responsibilities are confirmed before work begins.
+- Any additional work outside the agreed package will be discussed and approved before implementation.
+- Creative assets, tracking data, reporting dashboards and website access arrangements will be defined in the client agreement.
+
+### Art direction
+
+Use an elegant legal/editorial document layout.
+
+Use clear hierarchy, numbered sections and generous spacing.
+
+Do not make it look like a dense legal contract.
+
+---
+
+# PART 13 — PACKAGE RECOMMENDATION
+
+## PAGE 20 — WHICH PACKAGE IS RIGHT FOR YOU?
+
+Create an attractive package recommendation page.
+
+Use these exact customer requirements and recommendations.
+
+"I need a professional online presence."
+
+Recommended:
+DIGITAL PRESENCE
+
+"I need consistent social content and better visibility."
+
+Recommended:
+GROWTH ESSENTIALS
+
+"I need SEO, social media and paid campaigns working together."
+
+Recommended:
+PERFORMANCE GROWTH
+
+"I need more leads and stronger campaign performance."
+
+Recommended:
+BUSINESS GROWTH
+
+"I want an outsourced marketing team."
+
+Recommended:
+PREMIUM GROWTH PARTNER
+
+"I operate across multiple locations, countries or brands."
+
+Recommended:
+ENTERPRISE / CUSTOM GROWTH
+
+### Recommended sales positioning
+
+Digital Presence:
+
+An accessible starting option for small businesses.
+
+Growth Essentials:
+
+Suitable for businesses developing their online presence.
+
+Performance Growth:
+
+GenVibe's recommended core package for coordinated marketing.
+
+Business Growth:
+
+For businesses requiring stronger multi-channel marketing and lead generation.
+
+Premium Growth Partner:
+
+For businesses requiring comprehensive outsourced marketing support.
+
+Enterprise / Custom Growth:
+
+For larger organizations with specific marketing requirements.
+
+### Interaction
+
+Allow visitors to select their business requirement.
+
+Display the relevant recommended package.
+
+Keep the interaction elegant and simple.
+
+---
+
+# PART 14 — FINAL BACK COVER
+
+## FINAL PAGE — LET'S BUILD YOUR NEXT STAGE OF GROWTH
+
+Create an exceptional closing poster.
+
+Main headline:
+
+LET'S BUILD YOUR NEXT STAGE OF GROWTH.
+
+Supporting copy:
+
+Every business has a different growth journey. Let's identify the right digital marketing approach for your goals, audience and budget.
+
+Company:
+
+GENVIBE SOLUTIONS
+
+Website:
+
+www.genvibesolutions.com
+
+Phone / WhatsApp:
+
++94 71 594 6881
+
+Brand line:
+
+BUILD. OPERATE. GROW.
+
+Include the original GenVibe logo.
+
+### Art direction
+
+Use a sophisticated, minimalist closing composition.
+
+Create a memorable graphic using the official brand colours.
+
+Use premium typography and a beautiful arrangement of contact details.
+
+The final page should feel like the back cover of a luxury corporate publication.
+
+---
+
+# PART 15 — PAGE THUMBNAILS AND CONTENT NAVIGATION
+
+Add a professional thumbnail navigation panel.
+
+Visitors should be able to jump directly to:
+
+- Cover.
+- Introduction.
+- Individual packages.
+- Package comparison.
+- International pricing.
+- Social Media & Content.
+- SEO & Online Visibility.
+- Advertising & Lead Generation.
+- Branding & Creative.
+- Analytics & Reporting.
+- Add-ons.
+- Commercial Terms.
+- Package Recommendations.
+- Contact.
+
+Use small visual previews of the actual pages.
+
+Do not use generic numbered buttons.
+
+---
+
+# PART 16 — TECHNICAL IMPLEMENTATION
+
+Build a fully functional application.
+
+Preferred technology:
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- Lucide React.
+- StPageFlip or react-pageflip.
+
+Use a genuine page-flip implementation.
+
+Do not fake the physical page-turn effect using CSS slide animations.
+
+Use individually designed HTML/CSS publication pages.
+
+Create reusable components for common page elements but do not reuse an identical layout for all pages.
+
+Maintain structured data separately for:
+
+- Package prices.
+- Package deliverables.
+- Country-specific pricing.
+- International starting rates.
+- Individual services.
+- Add-ons.
+- Commercial conditions.
+
+The publication should be easy to update when prices change.
+
+### Functional requirements
+
+Every control must work.
+
+Implement:
+
+- Previous and next navigation.
+- Page-turn animation.
+- Thumbnail navigation.
+- Fullscreen mode.
+- Zoom controls.
+- Keyboard controls.
+- Touch gestures.
+- Responsive book sizing.
+- Page number tracking.
+- Print stylesheet.
+- PDF export or print-to-PDF functionality.
+
+Do not create non-functional buttons.
+
+Do not leave placeholder pages.
+
+Do not use lorem ipsum.
+
+Do not invent additional services or prices.
+
+---
+
+# PART 17 — SEO AND PERFORMANCE
+
+The catalogue should also be discoverable through search engines.
+
+Use a descriptive page title:
+
+Digital Marketing Packages & Pricing Sri Lanka | GenVibe Solutions
+
+Meta description:
+
+Explore GenVibe Solutions' digital marketing packages and pricing for Sri Lanka, USA, UK, UAE and India. Discover social media management, SEO, advertising and professional growth solutions.
+
+Primary keyword:
+
+Digital Marketing Services in Sri Lanka.
+
+Secondary keywords:
+
+- Digital Marketing Packages Sri Lanka.
+- Digital Marketing Agency Sri Lanka.
+- Social Media Management Services.
+- SEO Services Sri Lanka.
+- Google Ads Management Sri Lanka.
+- Facebook Ads Management Sri Lanka.
+- Digital Marketing Pricing Sri Lanka.
+
+Implement:
+
+- Semantic HTML.
+- Descriptive headings.
+- Accessible navigation.
+- Image alt text.
+- Open Graph metadata.
+- Proper page metadata.
+- Fast-loading assets.
+- Good contrast.
+- Optimised images.
+
+The actual publication content must remain accessible to search engines. Do not place the entire catalogue inside a canvas or image-only viewer.
+
+---
+
+# PART 18 — FINAL QUALITY CONTROL
+
+Before considering the project complete, verify every requirement.
+
+### Brand quality
+
+- Correct GenVibe logo.
+- Correct brand colours.
+- Light-theme appearance.
+- Consistent visual identity.
+- No unrelated colours.
+
+### Graphic design quality
+
+- Each package has its own poster.
+- Different page compositions.
+- Premium typography.
+- Professional information hierarchy.
+- Strong visual focal points.
+- Beautiful page margins.
+- No repetitive template appearance.
+- No generic SaaS pricing cards.
+
+### Publication quality
+
+- Realistic page-flip effect.
+- Correct page sequence.
+- Correct front and back page behaviour.
+- Working navigation.
+- Working thumbnails.
+- Fullscreen support.
+- Mobile support.
+- Readable pricing.
+
+### Commercial accuracy
+
+- All six packages included.
+- All package prices accurate.
+- All package deliverables accurate.
+- Package comparison accurate.
+- Both international pricing tables accurate.
+- All five individual service categories included.
+- Every individual service price included.
+- All add-ons included.
+- Commercial terms included.
+- Package recommendation guide included.
+- Correct contact details.
+
+### Important source rule
+
+The attached PDF is the source of truth.
+
+Never invent, modify, silently omit or replace commercial information.
+
+If more space is required, add additional pages rather than reducing text to an unreadable size.
+
+Do not invent features, discounts, promises or marketing performance claims.
+
+---
+
+# FINAL CREATIVE INSTRUCTION
+
+I do not want an ordinary website.
+
+I do not want ordinary pricing cards.
+
+I do not want a PDF viewer.
+
+I want a beautifully designed digital publication that feels like a luxury printed corporate marketing catalogue.
+
+Imagine a senior graphic designer spending considerable time art-directing every page individually.
+
+The cover must impress.
+
+The package posters must communicate value immediately.
+
+The comparison pages must be clear.
+
+The individual service pages must feel like professional pricing posters.
+
+The page-turning experience must feel physical and realistic.
+
+The entire catalogue must be recognisably GenVibe Solutions.
+
+**DESIGN STANDARD:** International senior graphic designer / premium editorial art director.
+
+**PUBLICATION STYLE:** Luxury corporate editorial catalogue.
+
+**INTERACTION:** Realistic 3D physical page flipping.
+
+**FORMAT:** A4 portrait digital publication.
+
+**THEME:** Premium light theme.
+
+**BRAND COLOURS:** Navy, vibrant green, light green and white.
+
+**PRIMARY PURPOSE:** Digital Marketing & Growth service and pricing catalogue.
+
+**FINAL RESULT:** An extraordinary, fully functional, responsive digital flipbook that GenVibe Solutions can present to prospective clients as its official digital marketing catalogue.
+
+Do not stop after creating a cover or a few sample pages. Complete the entire publication, implement all interactions and verify every page before presenting the final result.

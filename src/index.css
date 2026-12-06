@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --gv-navy: #092653;
+    --gv-dark-blue: #142d4e;
+    --gv-green: #62c900;
+    --gv-light-green: #8bd93b;
+    --gv-white: #ffffff;
+    --gv-offwhite: #f7f9f5;
+  }
+
+  html,
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #eef2ec;
+    color: #092653;
+    overflow-x: hidden;
+  }
+}
+
+.font-editorial {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-sans-gv {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono-gv {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Realistic paper surface & spine depth */
+.gv-paper-sheet {
+  background-color: #ffffff;
+  color: #092653;
+  box-shadow: inset 0 0 0 1px rgba(9, 38, 83, 0.06);
+  -webkit-font-smoothing: antialiased;
+}
+
+.gv-paper-offwhite {
+  background-color: #f7f9f5;
+  color: #092653;
+  box-shadow: inset 0 0 0 1px rgba(9, 38, 83, 0.06);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle gutter shadow for left vs right pages in 2-page spread */
+.stf__item.--left .gv-page-inner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 26px;
+  pointer-events: none;
+  background: linear-gradient(
+    to left,
+    rgba(9, 38, 83, 0.11) 0%,
+    rgba(9, 38, 83, 0.04) 40%,
+    rgba(9, 38, 83, 0) 100%
+  );
+  z-index: 30;
+}
+
+.stf__item.--right .gv-page-inner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 26px;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    rgba(9, 38, 83, 0.1) 0%,
+    rgba(9, 38, 83, 0.03) 40%,
+    rgba(9, 38, 83, 0) 100%
+  );
+  z-index: 30;
+}
+
+.stf__wrapper.--portrait .stf__item .gv-page-inner::after {
+  display: none;
+}
+
+/* StPageFlip parent polish */
+.stf__parent {
+  margin: 0 auto;
+  height: 100%;
+}
+
+.stf__wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  filter: drop-shadow(0 24px 38px rgba(9, 38, 83, 0.16))
+    drop-shadow(0 8px 14px rgba(9, 38, 83, 0.08));
+}
+
+/* Custom thin scrollbar for zoom/drawers */
+.gv-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.gv-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.gv-scroll::-webkit-scrollbar-thumb {
+  background: rgba(9, 38, 83, 0.18);
+  border-radius: 3px;
+}
+
+/* Print stylesheet: reveal clean A4 sequential print pages and hide interactive chrome */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-catalogue {
+    display: block !important;
+  }
+
+  .print-a4-page {
+    width: 210mm !important;
+    height: 297mm !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    overflow: hidden !important;
+    position: relative !important;
+  }
+
+  .print-a4-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+}
