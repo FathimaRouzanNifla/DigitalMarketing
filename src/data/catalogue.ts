@@ -612,6 +612,71 @@ export const OPTIONAL_ADDONS: ServiceRateRow[] = [
   { service: 'Marketing consultation', usd: '$100', lkr: '10,000', billing: 'Per hour' },
 ];
 
+export interface BulkOrderRow {
+  service: string;
+  usd: string;
+  lkr: string;
+}
+
+export const SOCIAL_MEDIA_BULK_ORDERS: BulkOrderRow[] = [
+  { service: '10 Social Media Post Designs', usd: '$150', lkr: '12,000' },
+  { service: '5 Short-form Videos', usd: '$225', lkr: '22,500' },
+  { service: '10 Social Media Captions', usd: '$75', lkr: '5,000' },
+  { service: '10 Story Designs', usd: '$75', lkr: '6,000' },
+];
+
+export const SEO_BULK_ORDERS: BulkOrderRow[] = [
+  { service: 'SEO Audits – 3 Websites', usd: '$600', lkr: '60,000' },
+  { service: 'On-Page SEO – 3 Pages', usd: '$500', lkr: '50,000' },
+  { service: 'Keyword Research – 3 Projects', usd: '$350', lkr: '35,000' },
+  { service: 'Technical SEO Audits – 3 Websites', usd: '$850', lkr: '85,000' },
+  { service: 'Competitor SEO Analysis – 3 Competitors', usd: '$500', lkr: '50,000' },
+  { service: 'Google Business Profile Setup – 3 Profiles', usd: '$200', lkr: '20,000' },
+  { service: 'Google Business Profile Optimization – 3 Profiles', usd: '$300', lkr: '30,000' },
+  { service: 'SEO Content Optimization – 3 Pages', usd: '$500', lkr: '50,000' },
+  { service: 'SEO Performance Reports – 3 Reports', usd: '$250', lkr: '25,000' },
+];
+
+export const ADVERTISING_BULK_ORDERS: BulkOrderRow[] = [
+  { service: 'Meta Ads Setup – 3 Campaigns', usd: '$200', lkr: '20,000' },
+  { service: 'Google Ads Setup – 3 Campaigns', usd: '$300', lkr: '30,000' },
+  { service: 'Campaign Strategies – 3 Campaigns', usd: '$450', lkr: '45,000' },
+  { service: '10 Ad Creatives', usd: '$120', lkr: '12,000' },
+  { service: 'Lead Forms – 3 Forms', usd: '$250', lkr: '25,000' },
+];
+
+export const BRANDING_BULK_ORDERS: BulkOrderRow[] = [
+  { service: '10 Marketing Graphic Designs', usd: '$150', lkr: '12,000' },
+  { service: '10 Promotional Posters', usd: '$150', lkr: '12,000' },
+  { service: '10 Advertising Banners', usd: '$150', lkr: '12,000' },
+  { service: '5 Campaign Creatives', usd: '$225', lkr: '22,500' },
+  { service: '10 Marketing Content Designs', usd: '$150', lkr: '12,000' },
+  { service: '5 Promotional Videos', usd: '$450', lkr: '45,000' },
+  { service: '5 Infographics', usd: '$180', lkr: '18,000' },
+];
+
+export const ANALYTICS_BULK_ORDERS: BulkOrderRow[] = [
+  { service: '3 Monthly Marketing Reports', usd: '$250', lkr: '25,000' },
+  { service: 'GA4 Setup – 3 Websites', usd: '$250', lkr: '25,000' },
+  { service: 'Google Search Console Setup – 3 Websites', usd: '$180', lkr: '18,000' },
+  { service: 'Advertising Performance Analysis – 3 Campaigns', usd: '$350', lkr: '35,000' },
+  { service: 'Audience Behavior Analysis – 3 Analyses', usd: '$350', lkr: '35,000' },
+  { service: 'Conversion Tracking – 3 Setups', usd: '$350', lkr: '35,000' },
+  { service: 'Marketing Data Analysis – 3 Reports', usd: '$500', lkr: '50,000' },
+  { service: 'Performance Recommendations – 3 Reports', usd: '$250', lkr: '25,000' },
+];
+
+export const EMAIL_AUTOMATION_BULK_ORDERS: BulkOrderRow[] = [
+  { service: 'Email Marketing Strategies – 3', usd: '$450', lkr: '45,000' },
+  { service: 'Email Automation – 3 Workflows', usd: '$800', lkr: '80,000' },
+  { service: 'Customer Follow-up – 3 Campaigns', usd: '$350', lkr: '35,000' },
+  { service: 'Email Campaign Setup – 3 Setups', usd: '$250', lkr: '25,000' },
+  { service: '5 Email Newsletter Designs', usd: '$300', lkr: '30,000' },
+  { service: '5 Email Copywriting Jobs', usd: '$225', lkr: '22,500' },
+  { service: 'Welcome Email Automation – 3 Workflows', usd: '$400', lkr: '40,000' },
+  { service: 'Promotional Email Campaigns – 3', usd: '$350', lkr: '35,000' },
+];
+
 export interface CommercialPolicy {
   index: string;
   area: string;

@@ -14,6 +14,12 @@ import {
   BRANDING_SERVICES,
   ANALYTICS_SERVICES,
   OPTIONAL_ADDONS,
+  SOCIAL_MEDIA_BULK_ORDERS,
+  SEO_BULK_ORDERS,
+  ADVERTISING_BULK_ORDERS,
+  BRANDING_BULK_ORDERS,
+  ANALYTICS_BULK_ORDERS,
+  EMAIL_AUTOMATION_BULK_ORDERS,
   VIDEO_PRODUCTION_PACKAGES,
   ADDITIONAL_VIDEO_SERVICES,
   ADDITIONAL_VIDEO_CONDITIONS,
@@ -69,6 +75,19 @@ test('commercial catalogue data completeness matches source specification', () =
   assert.equal(BRANDING_SERVICES.length, 10);
   assert.equal(ANALYTICS_SERVICES.length, 8);
   assert.equal(OPTIONAL_ADDONS.length, 14);
+
+  assert.equal(SOCIAL_MEDIA_BULK_ORDERS.length, 4);
+  assert.deepEqual(SOCIAL_MEDIA_BULK_ORDERS[2], { service: '10 Social Media Captions', usd: '$75', lkr: '5,000' });
+  assert.equal(SEO_BULK_ORDERS.length, 9);
+  assert.deepEqual(SEO_BULK_ORDERS[3], { service: 'Technical SEO Audits – 3 Websites', usd: '$850', lkr: '85,000' });
+  assert.equal(ADVERTISING_BULK_ORDERS.length, 5);
+  assert.deepEqual(ADVERTISING_BULK_ORDERS[3], { service: '10 Ad Creatives', usd: '$120', lkr: '12,000' });
+  assert.equal(BRANDING_BULK_ORDERS.length, 7);
+  assert.deepEqual(BRANDING_BULK_ORDERS[5], { service: '5 Promotional Videos', usd: '$450', lkr: '45,000' });
+  assert.equal(ANALYTICS_BULK_ORDERS.length, 8);
+  assert.deepEqual(ANALYTICS_BULK_ORDERS[6], { service: 'Marketing Data Analysis – 3 Reports', usd: '$500', lkr: '50,000' });
+  assert.equal(EMAIL_AUTOMATION_BULK_ORDERS.length, 8);
+  assert.deepEqual(EMAIL_AUTOMATION_BULK_ORDERS[1], { service: 'Email Automation – 3 Workflows', usd: '$800', lkr: '80,000' });
 
   assert.equal(VIDEO_PRODUCTION_PACKAGES.length, 4);
   assert.equal(VIDEO_PRODUCTION_PACKAGES[0].priceLkr, '20,000');
