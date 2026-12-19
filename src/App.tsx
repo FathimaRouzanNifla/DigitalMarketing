@@ -260,14 +260,14 @@ export default function App() {
               onClick={() => bookRef.current?.flipPrev()}
               disabled={currentPage === 0}
               aria-label="Previous page"
-              className={`h-8 px-2 sm:px-3 inline-flex items-center gap-1 text-[11px] font-semibold border transition-colors whitespace-nowrap cursor-pointer ${
+              className={`hidden md:inline-flex h-8 px-3 items-center gap-1 text-[11px] font-semibold border transition-colors whitespace-nowrap cursor-pointer ${
                 currentPage === 0
                   ? 'border-[#092653]/8 text-[#092653]/30 cursor-not-allowed'
                   : 'border-[#092653]/15 text-[#092653] bg-white hover:bg-[#092653] hover:text-white'
               }`}
             >
               <ChevronLeft className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Prev</span>
+              <span>Prev</span>
             </button>
 
             <div
@@ -276,7 +276,7 @@ export default function App() {
             >
               <BookOpen className="w-3.5 h-3.5 text-[#62C900] hidden sm:inline" />
               <span className="sm:hidden">
-                {currentPage + 1}/{CATALOGUE_PAGES.length}
+                {currentPage + 1} / {CATALOGUE_PAGES.length}
               </span>
               <span className="hidden sm:inline">{spreadLabel}</span>
             </div>
@@ -286,13 +286,13 @@ export default function App() {
               onClick={() => bookRef.current?.flipNext()}
               disabled={currentPage === CATALOGUE_PAGES.length - 1}
               aria-label="Next page"
-              className={`h-8 px-2 sm:px-3 inline-flex items-center gap-1 text-[11px] font-semibold border transition-colors whitespace-nowrap cursor-pointer ${
+              className={`hidden md:inline-flex h-8 px-3 items-center gap-1 text-[11px] font-semibold border transition-colors whitespace-nowrap cursor-pointer ${
                 currentPage === CATALOGUE_PAGES.length - 1
                   ? 'border-[#092653]/8 text-[#092653]/30 cursor-not-allowed'
                   : 'border-[#092653]/15 text-[#092653] bg-white hover:bg-[#092653] hover:text-white'
               }`}
             >
-              <span className="hidden sm:inline">Next</span>
+              <span>Next</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>

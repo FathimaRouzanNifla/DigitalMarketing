@@ -178,86 +178,89 @@ export const FlipBookViewer: React.FC<FlipBookViewerProps> = ({
   const canGoNext = currentPage < CATALOGUE_PAGES.length - 1;
 
   return (
-    <div className="relative flex-1 min-h-0 w-full flex items-center overflow-auto gv-scroll py-2 px-3">
-      {/* Left Ambient Page Turn Button */}
+    <div className="relative flex-1 min-h-0 w-full flex items-center overflow-hidden">
+      {/* Left Page Turn Button — pinned middle-left on mobile & desktop */}
       <button
         type="button"
         onClick={() => bookRef.current?.flipPrev()}
         disabled={!canGoPrev}
         aria-label="Previous page"
-        className={`hidden md:inline-flex items-center justify-center w-11 h-11 border transition-all z-20 shrink-0 cursor-pointer sticky left-2 ${
+        className={`inline-flex items-center justify-center border transition-all z-30 shrink-0 cursor-pointer absolute top-1/2 -translate-y-1/2 left-0.5 w-7 h-11 backdrop-blur-sm md:left-3 md:w-11 md:h-11 ${
           canGoPrev
-            ? 'bg-white/95 border-[#092653]/18 text-[#092653] hover:bg-[#092653] hover:text-white shadow-sm'
-            : 'bg-white/40 border-[#092653]/8 text-[#092653]/25 cursor-not-allowed'
+            ? 'bg-white/88 md:bg-white/95 border-[#092653]/20 text-[#092653] md:hover:bg-[#092653] md:hover:text-white active:bg-[#092653] active:text-white active:scale-95 shadow-md md:shadow-sm'
+            : 'bg-white/45 border-[#092653]/10 text-[#092653]/25 cursor-not-allowed'
         }`}
       >
-        <ChevronLeft className="w-5 h-5" />
+        <ChevronLeft className="w-4 h-4 md:w-5 md:h-5" />
       </button>
 
-      {/* Book Stage with Zoom & Smooth Cover Centering */}
-      <div
-        className={`relative m-auto flex items-center justify-center shrink-0 ${
-          isPortrait ? '' : 'transition-transform duration-500 ease-out'
-        }`}
-        style={{
-          width: `${Math.round(spreadWidth * zoom)}px`,
-          height: `${Math.round(pageHeight * zoom)}px`,
-          transform: `translateX(${Math.round(coverShiftX * zoom)}px)`,
-        }}
-      >
+      {/* Scrollable Publication Stage */}
+      <div className="relative flex-1 min-h-0 h-full w-full flex items-center overflow-auto gv-scroll py-2 px-3 md:px-16">
+        {/* Book Stage with Zoom & Smooth Cover Centering */}
         <div
+          className={`relative m-auto flex items-center justify-center shrink-0 ${
+            isPortrait ? '' : 'transition-transform duration-500 ease-out'
+          }`}
           style={{
-            width: `${spreadWidth}px`,
-            height: `${pageHeight}px`,
-            transform: zoom === 1 ? 'none' : `scale(${zoom})`,
-            transformOrigin: 'center center',
+            width: `${Math.round(spreadWidth * zoom)}px`,
+            height: `${Math.round(pageHeight * zoom)}px`,
+            transform: `translateX(${Math.round(coverShiftX * zoom)}px)`,
           }}
-          className="relative"
         >
-          {/* Subtle central spine shadow line when open on desktop */}
-          {!isPortrait && !isAtFrontCover && !isAtBackCover && (
-            <div
-              className="pointer-events-none absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[3px] z-20 bg-gradient-to-r from-[#092653]/20 via-[#092653]/35 to-[#092653]/15"
-              aria-hidden="true"
-            />
-          )}
-
-          {/* Stacked paper edge thickness indicator on outer book edges */}
-          {!isPortrait && !isAtFrontCover && !isAtBackCover && (
-            <>
-              <div
-                className="pointer-events-none absolute top-1 bottom-1 -left-1.5 w-1.5 bg-gradient-to-r from-[#D5DDD0] to-[#F7F9F5] border-y border-l border-[#092653]/15 z-0"
-                aria-hidden="true"
-              />
-              <div
-                className="pointer-events-none absolute top-1 bottom-1 -right-1.5 w-1.5 bg-gradient-to-l from-[#D5DDD0] to-[#F7F9F5] border-y border-r border-[#092653]/15 z-0"
-                aria-hidden="true"
-              />
-            </>
-          )}
-
-          {/* StPageFlip Unmanaged Host */}
           <div
-            ref={hostRef}
-            data-testid="flipbook-stage"
-            className="relative z-10 w-full h-full"
-          />
+            style={{
+              width: `${spreadWidth}px`,
+              height: `${pageHeight}px`,
+              transform: zoom === 1 ? 'none' : `scale(${zoom})`,
+              transformOrigin: 'center center',
+            }}
+            className="relative"
+          >
+            {/* Subtle central spine shadow line when open on desktop */}
+            {!isPortrait && !isAtFrontCover && !isAtBackCover && (
+              <div
+                className="pointer-events-none absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[3px] z-20 bg-gradient-to-r from-[#092653]/20 via-[#092653]/35 to-[#092653]/15"
+                aria-hidden="true"
+              />
+            )}
+
+            {/* Stacked paper edge thickness indicator on outer book edges */}
+            {!isPortrait && !isAtFrontCover && !isAtBackCover && (
+              <>
+                <div
+                  className="pointer-events-none absolute top-1 bottom-1 -left-1.5 w-1.5 bg-gradient-to-r from-[#D5DDD0] to-[#F7F9F5] border-y border-l border-[#092653]/15 z-0"
+                  aria-hidden="true"
+                />
+                <div
+                  className="pointer-events-none absolute top-1 bottom-1 -right-1.5 w-1.5 bg-gradient-to-l from-[#D5DDD0] to-[#F7F9F5] border-y border-r border-[#092653]/15 z-0"
+                  aria-hidden="true"
+                />
+              </>
+            )}
+
+            {/* StPageFlip Unmanaged Host */}
+            <div
+              ref={hostRef}
+              data-testid="flipbook-stage"
+              className="relative z-10 w-full h-full"
+            />
+          </div>
         </div>
       </div>
 
-      {/* Right Ambient Page Turn Button */}
+      {/* Right Page Turn Button — pinned middle-right on mobile & desktop */}
       <button
         type="button"
         onClick={() => bookRef.current?.flipNext()}
         disabled={!canGoNext}
         aria-label="Next page"
-        className={`hidden md:inline-flex items-center justify-center w-11 h-11 border transition-all z-20 shrink-0 cursor-pointer sticky right-2 ${
+        className={`inline-flex items-center justify-center border transition-all z-30 shrink-0 cursor-pointer absolute top-1/2 -translate-y-1/2 right-0.5 w-7 h-11 backdrop-blur-sm md:right-3 md:w-11 md:h-11 ${
           canGoNext
-            ? 'bg-white/95 border-[#092653]/18 text-[#092653] hover:bg-[#092653] hover:text-white shadow-sm'
-            : 'bg-white/40 border-[#092653]/8 text-[#092653]/25 cursor-not-allowed'
+            ? 'bg-white/88 md:bg-white/95 border-[#092653]/20 text-[#092653] md:hover:bg-[#092653] md:hover:text-white active:bg-[#092653] active:text-white active:scale-95 shadow-md md:shadow-sm'
+            : 'bg-white/45 border-[#092653]/10 text-[#092653]/25 cursor-not-allowed'
         }`}
       >
-        <ChevronRight className="w-5 h-5" />
+        <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
       </button>
 
       {/* Portals rendering all 22 live React pages into PageFlip's page elements */}
