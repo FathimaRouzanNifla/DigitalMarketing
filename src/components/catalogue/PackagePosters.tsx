@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, Minus } from 'lucide-react';
+import { Check, Minus, Video } from 'lucide-react';
 import { PACKAGES } from '../../data/catalogue';
 import { PageShell } from './PageShell';
 
@@ -38,12 +38,20 @@ export const Package01Poster: React.FC = () => {
         </div>
 
         {/* Monumental Price Anchor */}
-        <div className="my-5 py-6 px-7 bg-[#F7F9F5] border border-[#092653]/10 flex items-end justify-between">
+        <div className="my-4 py-5 px-7 bg-[#F7F9F5] border border-[#092653]/10 flex items-end justify-between">
           <div>
-            <p className="text-[9px] font-bold tracking-[0.22em] uppercase text-[#142D4E]/70">
-              MONTHLY INVESTMENT
+            <div className="flex items-center gap-2.5">
+              <p className="text-[9px] font-bold tracking-[0.22em] uppercase text-[#142D4E]/70">
+                MONTHLY INVESTMENT
+              </p>
+              <span className="bg-[#62C900] text-[#092653] px-2 py-0.5 text-[8px] font-extrabold tracking-[0.12em] uppercase">
+                {pkg.discountPercent} OFF
+              </span>
+            </div>
+            <p className="mt-1.5 font-mono-gv text-[12px] text-[#4B5E7A] line-through leading-none">
+              {pkg.originalPriceLkr}
             </p>
-            <p className="mt-1 font-mono-gv font-bold text-[42px] leading-none tracking-[-0.03em] text-[#62C900]">
+            <p className="mt-1 font-mono-gv font-bold text-[40px] leading-none tracking-[-0.03em] text-[#62C900]">
               {pkg.priceLkr}
             </p>
           </div>
@@ -112,8 +120,14 @@ export const Package01Poster: React.FC = () => {
           </div>
         </div>
 
+        {/* Video Shoot Rate Note */}
+        <div className="mt-4 bg-[#F7F9F5] border-l-2 border-[#62C900] px-3.5 py-2 flex items-center gap-2 text-[10px] font-semibold text-[#092653]">
+          <Video className="w-3.5 h-3.5 text-[#62C900] shrink-0" strokeWidth={2.25} />
+          <span>{pkg.videoShootNote}</span>
+        </div>
+
         {/* Bottom Positioning Band */}
-        <div className="mt-5 pt-4 border-t border-[#092653]/15 flex items-center justify-between">
+        <div className="mt-3 pt-3.5 border-t border-[#092653]/15 flex items-center justify-between">
           <div>
             <span className="text-[8.5px] font-bold tracking-[0.2em] uppercase text-[#62C900] block">
               POSITIONING
@@ -171,11 +185,19 @@ export const Package02Poster: React.FC = () => {
             </p>
           </div>
 
-          <div className="text-right text-white bg-[#092653]/95 border border-[#62C900]/50 px-4 py-3 shrink-0">
-            <span className="font-mono-gv text-[9.5px] tracking-[0.2em] uppercase text-[#8BD93B] block">
-              TIER {pkg.number}
-            </span>
-            <p className="mt-1 font-mono-gv font-bold text-[26px] leading-none tracking-tight text-white whitespace-nowrap">
+          <div className="text-right text-white bg-[#092653]/95 border border-[#62C900]/50 px-4 py-2.5 shrink-0">
+            <div className="flex items-center justify-end gap-2">
+              <span className="font-mono-gv text-[9px] tracking-[0.18em] uppercase text-[#8BD93B]">
+                TIER {pkg.number}
+              </span>
+              <span className="bg-[#62C900] text-[#092653] px-1.5 py-0.5 text-[7.5px] font-extrabold tracking-[0.08em] uppercase">
+                {pkg.discountPercent} OFF
+              </span>
+            </div>
+            <p className="mt-1 font-mono-gv text-[10.5px] leading-none text-white/65 line-through">
+              {pkg.originalPriceLkr}
+            </p>
+            <p className="mt-1 font-mono-gv font-bold text-[25px] leading-none tracking-tight text-white whitespace-nowrap">
               {pkg.priceLkr}
             </p>
             <p className="mt-1 text-[8.5px] font-bold tracking-[0.22em] uppercase text-[#8BD93B]">
@@ -190,25 +212,25 @@ export const Package02Poster: React.FC = () => {
             <span className="text-[8px] font-bold tracking-[0.16em] uppercase text-[#4B5E7A] block">
               PLATFORMS
             </span>
-            <span className="font-mono-gv font-bold text-[15px] text-[#092653]">Up to 2</span>
+            <span className="font-mono-gv font-bold text-[13px] text-[#092653] whitespace-nowrap">Up to 2</span>
           </div>
           <div className="px-3">
             <span className="text-[8px] font-bold tracking-[0.16em] uppercase text-[#4B5E7A] block">
               POSTS + VIDEO
             </span>
-            <span className="font-mono-gv font-bold text-[15px] text-[#62C900]">12 + 2 Reels</span>
+            <span className="font-mono-gv font-bold text-[13px] text-[#62C900] whitespace-nowrap">12 + 2 Reels</span>
           </div>
           <div className="px-3">
             <span className="text-[8px] font-bold tracking-[0.16em] uppercase text-[#4B5E7A] block">
               SEO KEYWORDS
             </span>
-            <span className="font-mono-gv font-bold text-[15px] text-[#092653]">Up to 10</span>
+            <span className="font-mono-gv font-bold text-[13px] text-[#092653] whitespace-nowrap">Up to 10</span>
           </div>
           <div className="px-3">
             <span className="text-[8px] font-bold tracking-[0.16em] uppercase text-[#4B5E7A] block">
               STRATEGY CALL
             </span>
-            <span className="font-mono-gv font-bold text-[15px] text-[#092653]">1 / Month</span>
+            <span className="font-mono-gv font-bold text-[13px] text-[#092653] whitespace-nowrap">1 / Month</span>
           </div>
         </div>
 
@@ -230,8 +252,12 @@ export const Package02Poster: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-[#092653]/10 flex items-center justify-between gap-4">
-            <p className="text-[9.5px] text-[#4B5E7A]">
+          <div className="mt-3 pt-2.5 border-t border-[#092653]/10 space-y-1.5">
+            <div className="flex items-center gap-2 text-[9.8px] font-semibold text-[#092653]">
+              <Video className="w-3.5 h-3.5 text-[#62C900] shrink-0" strokeWidth={2.25} />
+              <span>{pkg.videoShootNote}</span>
+            </div>
+            <p className="text-[9.2px] text-[#4B5E7A]">
               <strong className="text-[#092653]">Note: </strong>
               {pkg.note}
             </p>
@@ -301,9 +327,17 @@ export const Package03Poster: React.FC = () => {
             </div>
 
             <div className="text-right shrink-0 bg-[#142D4E] border border-[#62C900]/50 px-3.5 py-2.5">
-              <span className="text-[8px] font-bold tracking-[0.2em] uppercase text-[#8BD93B] block">
-                CORE INVESTMENT
-              </span>
+              <div className="flex items-center justify-end gap-2">
+                <span className="text-[7.5px] font-bold tracking-[0.16em] uppercase text-[#8BD93B]">
+                  CORE RATE
+                </span>
+                <span className="bg-[#8BD93B] text-[#092653] px-1.5 py-0.5 text-[7px] font-extrabold tracking-[0.06em] uppercase">
+                  {pkg.discountPercent} OFF
+                </span>
+              </div>
+              <p className="font-mono-gv text-[10px] leading-none text-white/65 line-through mt-1">
+                {pkg.originalPriceLkr}
+              </p>
               <p className="font-mono-gv font-bold text-[24px] leading-none text-white mt-1 whitespace-nowrap">
                 {pkg.priceLkr}
               </p>
@@ -359,12 +393,16 @@ export const Package03Poster: React.FC = () => {
         </div>
 
         {/* Footer Exclusion & Centrepiece Positioning */}
-        <div className="border-t-2 border-[#62C900] pt-3 flex items-center justify-between gap-4">
-          <div>
-            <p className="text-[9.5px] font-semibold text-[#142D4E]">
+        <div className="border-t-2 border-[#62C900] pt-2.5 flex items-center justify-between gap-4">
+          <div className="space-y-0.5">
+            <div className="flex items-center gap-1.5 text-[9.5px] font-semibold text-[#092653]">
+              <Video className="w-3.5 h-3.5 text-[#62C900] shrink-0" strokeWidth={2.25} />
+              <span>{pkg.videoShootNote}</span>
+            </div>
+            <p className="text-[9px] font-semibold text-[#142D4E]">
               Note: <span className="font-normal text-[#4B5E7A]">{pkg.note}</span>
             </p>
-            <p className="font-editorial italic font-semibold text-[13px] text-[#092653] mt-0.5">
+            <p className="font-editorial italic font-semibold text-[12.5px] text-[#092653]">
               {pkg.positioning}
             </p>
           </div>
@@ -426,17 +464,22 @@ export const Package04Poster: React.FC = () => {
           </div>
 
           <div className="col-span-5 bg-[#092653] text-white p-4 flex flex-col justify-between">
-            <div className="flex items-center justify-between">
-              <span className="text-[8.5px] font-bold tracking-[0.2em] uppercase text-[#8BD93B]">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[8px] font-bold tracking-[0.18em] uppercase text-[#8BD93B]">
                 MONTHLY RATE
               </span>
-              <span className="font-mono-gv text-[11px] font-bold text-white/50">04</span>
+              <span className="bg-[#62C900] text-[#092653] px-1.5 py-0.5 text-[7.5px] font-extrabold tracking-[0.08em] uppercase">
+                {pkg.discountPercent} OFF
+              </span>
             </div>
-            <div>
-              <p className="font-mono-gv font-bold text-[28px] leading-none text-white">
+            <div className="mt-2">
+              <p className="font-mono-gv text-[10.5px] leading-none text-white/65 line-through">
+                {pkg.originalPriceLkr}
+              </p>
+              <p className="font-mono-gv font-bold text-[22px] leading-none text-white mt-1.5 whitespace-nowrap">
                 {pkg.priceLkr}
               </p>
-              <p className="text-[9px] font-bold tracking-[0.2em] uppercase text-[#62C900] mt-1">
+              <p className="text-[8.5px] font-bold tracking-[0.2em] uppercase text-[#62C900] mt-1">
                 / MONTH
               </p>
             </div>
@@ -474,12 +517,16 @@ export const Package04Poster: React.FC = () => {
 
         {/* Coordination Graphic Strip + Positioning */}
         <div className="bg-white border border-[#092653]/12 px-4 py-3 flex items-center justify-between gap-4">
-          <div>
-            <p className="text-[9.5px] text-[#4B5E7A]">
+          <div className="space-y-0.5">
+            <div className="flex items-center gap-1.5 text-[9.5px] font-semibold text-[#092653]">
+              <Video className="w-3.5 h-3.5 text-[#62C900] shrink-0" strokeWidth={2.25} />
+              <span>{pkg.videoShootNote}</span>
+            </div>
+            <p className="text-[9px] text-[#4B5E7A]">
               <strong className="text-[#092653]">Note: </strong>
               {pkg.note}
             </p>
-            <p className="text-[10.5px] font-semibold text-[#092653] mt-0.5">
+            <p className="text-[10px] font-semibold text-[#092653]">
               {pkg.positioning}
             </p>
           </div>
@@ -518,13 +565,23 @@ export const Package05Poster: React.FC = () => {
             {pkg.bestFor}
           </p>
 
-          <div className="mt-4 pt-3 border-t border-[#092653]/10 inline-flex items-baseline gap-3">
-            <span className="font-mono-gv font-bold text-[30px] leading-none text-[#092653]">
-              {pkg.priceLkr}
-            </span>
-            <span className="text-[9.5px] font-bold tracking-[0.2em] uppercase text-[#62C900]">
-              / MONTH
-            </span>
+          <div className="mt-3.5 pt-3 border-t border-[#092653]/10 flex flex-col items-center">
+            <div className="flex items-center gap-2">
+              <span className="font-mono-gv text-[11px] text-[#4B5E7A] line-through leading-none">
+                {pkg.originalPriceLkr}
+              </span>
+              <span className="bg-[#62C900] text-[#092653] px-1.5 py-0.5 text-[7.5px] font-extrabold tracking-[0.1em] uppercase">
+                {pkg.discountPercent} OFF
+              </span>
+            </div>
+            <div className="mt-1 inline-flex items-baseline gap-3">
+              <span className="font-mono-gv font-bold text-[30px] leading-none text-[#092653]">
+                {pkg.priceLkr}
+              </span>
+              <span className="text-[9.5px] font-bold tracking-[0.2em] uppercase text-[#62C900]">
+                / MONTH
+              </span>
+            </div>
           </div>
         </div>
 
@@ -554,11 +611,15 @@ export const Package05Poster: React.FC = () => {
 
         {/* Executive Footer Block */}
         <div className="bg-[#F7F9F5] border-t-2 border-[#092653] px-5 py-3.5 flex items-center justify-between gap-4">
-          <div>
-            <p className="font-editorial italic text-[13.5px] text-[#092653] font-medium">
+          <div className="space-y-0.5">
+            <div className="flex items-center gap-1.5 text-[9.4px] font-semibold text-[#092653]">
+              <Video className="w-3.5 h-3.5 text-[#62C900] shrink-0" strokeWidth={2.25} />
+              <span>{pkg.videoShootNote}</span>
+            </div>
+            <p className="font-editorial italic text-[13px] text-[#092653] font-medium">
               {pkg.positioning}
             </p>
-            <p className="text-[9px] text-[#4B5E7A] mt-0.5">
+            <p className="text-[8.8px] text-[#4B5E7A]">
               Note: {pkg.note}
             </p>
           </div>
@@ -608,16 +669,26 @@ export const Package06Poster: React.FC = () => {
             <span className="text-[#8BD93B]">CUSTOM GROWTH</span>
           </h2>
 
-          <div className="relative z-10 mt-5 flex items-baseline gap-3">
-            <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#8BD93B]">
-              {pkg.pricePrefix}
-            </span>
-            <span className="font-mono-gv font-bold text-[34px] leading-none text-white">
-              {pkg.priceLkr}
-            </span>
-            <span className="text-[10px] font-bold tracking-[0.18em] uppercase text-white/75">
-              / MONTH
-            </span>
+          <div className="relative z-10 mt-4">
+            <div className="flex items-center gap-2 mb-1">
+              <span className="font-mono-gv text-[11.5px] text-white/65 line-through leading-none">
+                {pkg.originalPriceLkr}
+              </span>
+              <span className="bg-[#62C900] text-[#092653] px-2 py-0.5 text-[8px] font-extrabold tracking-[0.1em] uppercase">
+                {pkg.discountPercent} OFF
+              </span>
+            </div>
+            <div className="flex items-baseline gap-3">
+              <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#8BD93B]">
+                {pkg.pricePrefix}
+              </span>
+              <span className="font-mono-gv font-bold text-[34px] leading-none text-white">
+                {pkg.priceLkr}
+              </span>
+              <span className="text-[10px] font-bold tracking-[0.18em] uppercase text-white/75">
+                / MONTH
+              </span>
+            </div>
           </div>
         </div>
 
@@ -660,12 +731,16 @@ export const Package06Poster: React.FC = () => {
         </div>
 
         {/* Consultation Pricing Note */}
-        <div className="bg-white border-t-2 border-[#62C900] px-5 py-4 flex items-center justify-between gap-4">
-          <div>
+        <div className="bg-white border-t-2 border-[#62C900] px-5 py-3.5 flex items-center justify-between gap-4">
+          <div className="space-y-1">
             <p className="text-[8.5px] font-bold tracking-[0.2em] uppercase text-[#62C900]">
               COMMERCIAL SCOPING &amp; PRICING
             </p>
-            <p className="text-[10.5px] font-medium text-[#092653] mt-1 leading-[1.45]">
+            <div className="flex items-center gap-1.5 text-[9.8px] font-semibold text-[#092653]">
+              <Video className="w-3.5 h-3.5 text-[#62C900] shrink-0" strokeWidth={2.25} />
+              <span>{pkg.videoShootNote}</span>
+            </div>
+            <p className="text-[9.8px] font-medium text-[#142D4E] leading-[1.4]">
               {pkg.pricingNote}
             </p>
           </div>

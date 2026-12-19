@@ -57,10 +57,14 @@ export const SERVICE_CATEGORIES_OVERVIEW: ServiceCategoryOverview[] = [
   },
 ];
 
+export const VIDEO_SHOOT_NOTE = 'Per video shoot: LKR 10,000 (10% off)';
+
 export interface PackageData {
   id: string;
   number: string;
   name: string;
+  originalPriceLkr: string;
+  discountPercent: string;
   priceLkr: string;
   pricePrefix?: string;
   billingCycle: string;
@@ -73,6 +77,7 @@ export interface PackageData {
   notIncluded?: string[];
   note?: string;
   pricingNote?: string;
+  videoShootNote: string;
   positioning: string;
   shortPositioning: string;
 }
@@ -82,6 +87,8 @@ export const PACKAGES: PackageData[] = [
     id: 'digital-presence',
     number: '01',
     name: 'DIGITAL PRESENCE',
+    originalPriceLkr: 'LKR 55,000',
+    discountPercent: '18.18%',
     priceLkr: 'LKR 45,000',
     billingCycle: 'PER MONTH',
     pageNumber: 3,
@@ -103,6 +110,7 @@ export const PACKAGES: PackageData[] = [
       'Video production.',
       'Full community management.',
     ],
+    videoShootNote: VIDEO_SHOOT_NOTE,
     positioning: 'An accessible starting option for small businesses.',
     shortPositioning: 'An accessible starting option for small businesses.',
   },
@@ -110,6 +118,8 @@ export const PACKAGES: PackageData[] = [
     id: 'growth-essentials',
     number: '02',
     name: 'GROWTH ESSENTIALS',
+    originalPriceLkr: 'LKR 100,000',
+    discountPercent: '25%',
     priceLkr: 'LKR 75,000',
     billingCycle: 'PER MONTH',
     pageNumber: 4,
@@ -131,6 +141,7 @@ export const PACKAGES: PackageData[] = [
       'One monthly strategy call.',
     ],
     note: 'Ongoing advertising management is not included and will be quoted separately.',
+    videoShootNote: VIDEO_SHOOT_NOTE,
     positioning: 'Suitable for businesses developing their online presence.',
     shortPositioning: 'Suitable for businesses developing their online presence.',
   },
@@ -138,6 +149,8 @@ export const PACKAGES: PackageData[] = [
     id: 'performance-growth',
     number: '03',
     name: 'PERFORMANCE GROWTH',
+    originalPriceLkr: 'LKR 150,000',
+    discountPercent: '16.67%',
     priceLkr: 'LKR 125,000',
     billingCycle: 'PER MONTH',
     pageNumber: 5,
@@ -164,6 +177,7 @@ export const PACKAGES: PackageData[] = [
       'One monthly strategy call.',
     ],
     note: 'Advertising budget is not included.',
+    videoShootNote: VIDEO_SHOOT_NOTE,
     positioning: "GenVibe's recommended core solution for coordinated digital marketing.",
     shortPositioning: "GenVibe's recommended core package for coordinated marketing.",
   },
@@ -171,6 +185,8 @@ export const PACKAGES: PackageData[] = [
     id: 'business-growth',
     number: '04',
     name: 'BUSINESS GROWTH',
+    originalPriceLkr: 'LKR 250,000',
+    discountPercent: '26%',
     priceLkr: 'LKR 185,000',
     billingCycle: 'PER MONTH',
     pageNumber: 6,
@@ -196,6 +212,7 @@ export const PACKAGES: PackageData[] = [
       '2 monthly strategy meetings.',
     ],
     note: 'Advertising budget is not included.',
+    videoShootNote: VIDEO_SHOOT_NOTE,
     positioning: 'For businesses requiring stronger multi-channel marketing and lead generation.',
     shortPositioning: 'For businesses requiring stronger multi-channel marketing and lead generation.',
   },
@@ -203,6 +220,8 @@ export const PACKAGES: PackageData[] = [
     id: 'premium-growth-partner',
     number: '05',
     name: 'PREMIUM GROWTH PARTNER',
+    originalPriceLkr: 'LKR 350,000',
+    discountPercent: '21.43%',
     priceLkr: 'LKR 275,000',
     billingCycle: 'PER MONTH',
     pageNumber: 7,
@@ -228,6 +247,7 @@ export const PACKAGES: PackageData[] = [
       'Weekly review and optimisation meeting.',
     ],
     note: 'Advertising budget is not included.',
+    videoShootNote: VIDEO_SHOOT_NOTE,
     positioning: 'Comprehensive outsourced marketing support.',
     shortPositioning: 'For businesses requiring comprehensive outsourced marketing support.',
   },
@@ -236,6 +256,8 @@ export const PACKAGES: PackageData[] = [
     number: '06',
     name: 'ENTERPRISE / CUSTOM GROWTH',
     pricePrefix: 'FROM',
+    originalPriceLkr: 'LKR 500,000',
+    discountPercent: '20%',
     priceLkr: 'LKR 400,000',
     billingCycle: 'PER MONTH',
     pageNumber: 8,
@@ -255,6 +277,7 @@ export const PACKAGES: PackageData[] = [
       'Defined service-level agreements.',
     ],
     pricingNote: 'Final pricing is determined following a business consultation and scope assessment.',
+    videoShootNote: VIDEO_SHOOT_NOTE,
     positioning: 'For larger organizations with specific marketing requirements.',
     shortPositioning: 'For larger organizations with specific marketing requirements.',
   },
@@ -642,7 +665,10 @@ export interface PackageRecommendationProfile {
   requirement: string;
   packageName: string;
   packageId: string;
+  originalPriceLkr: string;
+  discountPercent: string;
   priceLkr: string;
+  videoShootNote: string;
   salesPositioning: string;
   pageNumber: number;
 }
@@ -653,7 +679,10 @@ export const PACKAGE_RECOMMENDATIONS: PackageRecommendationProfile[] = [
     requirement: 'I need a professional online presence.',
     packageName: 'DIGITAL PRESENCE',
     packageId: 'digital-presence',
+    originalPriceLkr: 'LKR 55,000',
+    discountPercent: '18.18%',
     priceLkr: 'LKR 45,000 / month',
+    videoShootNote: VIDEO_SHOOT_NOTE,
     salesPositioning: 'An accessible starting option for small businesses.',
     pageNumber: 3,
   },
@@ -662,7 +691,10 @@ export const PACKAGE_RECOMMENDATIONS: PackageRecommendationProfile[] = [
     requirement: 'I need consistent social content and better visibility.',
     packageName: 'GROWTH ESSENTIALS',
     packageId: 'growth-essentials',
+    originalPriceLkr: 'LKR 100,000',
+    discountPercent: '25%',
     priceLkr: 'LKR 75,000 / month',
+    videoShootNote: VIDEO_SHOOT_NOTE,
     salesPositioning: 'Suitable for businesses developing their online presence.',
     pageNumber: 4,
   },
@@ -671,7 +703,10 @@ export const PACKAGE_RECOMMENDATIONS: PackageRecommendationProfile[] = [
     requirement: 'I need SEO, social media and paid campaigns working together.',
     packageName: 'PERFORMANCE GROWTH',
     packageId: 'performance-growth',
+    originalPriceLkr: 'LKR 150,000',
+    discountPercent: '16.67%',
     priceLkr: 'LKR 125,000 / month',
+    videoShootNote: VIDEO_SHOOT_NOTE,
     salesPositioning: "GenVibe's recommended core package for coordinated marketing.",
     pageNumber: 5,
   },
@@ -680,7 +715,10 @@ export const PACKAGE_RECOMMENDATIONS: PackageRecommendationProfile[] = [
     requirement: 'I need more leads and stronger campaign performance.',
     packageName: 'BUSINESS GROWTH',
     packageId: 'business-growth',
+    originalPriceLkr: 'LKR 250,000',
+    discountPercent: '26%',
     priceLkr: 'LKR 185,000 / month',
+    videoShootNote: VIDEO_SHOOT_NOTE,
     salesPositioning: 'For businesses requiring stronger multi-channel marketing and lead generation.',
     pageNumber: 6,
   },
@@ -689,7 +727,10 @@ export const PACKAGE_RECOMMENDATIONS: PackageRecommendationProfile[] = [
     requirement: 'I want an outsourced marketing team.',
     packageName: 'PREMIUM GROWTH PARTNER',
     packageId: 'premium-growth-partner',
+    originalPriceLkr: 'LKR 350,000',
+    discountPercent: '21.43%',
     priceLkr: 'LKR 275,000 / month',
+    videoShootNote: VIDEO_SHOOT_NOTE,
     salesPositioning: 'For businesses requiring comprehensive outsourced marketing support.',
     pageNumber: 7,
   },
@@ -698,7 +739,10 @@ export const PACKAGE_RECOMMENDATIONS: PackageRecommendationProfile[] = [
     requirement: 'I operate across multiple locations, countries or brands.',
     packageName: 'ENTERPRISE / CUSTOM GROWTH',
     packageId: 'enterprise-custom-growth',
+    originalPriceLkr: 'LKR 500,000',
+    discountPercent: '20%',
     priceLkr: 'From LKR 400,000 / month',
+    videoShootNote: VIDEO_SHOOT_NOTE,
     salesPositioning: 'For larger organizations with specific marketing requirements.',
     pageNumber: 8,
   },

@@ -252,8 +252,19 @@ export const RecommendationPage: React.FC<RecommendationPageProps> = ({
             <p className="text-[9.5px] text-[#142D4E] mt-0.5">
               {activeProfile.salesPositioning}
             </p>
-            <p className="font-mono-gv text-[10.5px] font-bold text-[#092653] mt-1">
-              {activeProfile.priceLkr}
+            <div className="mt-1.5 flex items-center gap-2 flex-wrap">
+              <span className="font-mono-gv text-[9.5px] text-[#4B5E7A] line-through">
+                {activeProfile.originalPriceLkr}
+              </span>
+              <span className="bg-[#62C900] text-[#092653] px-1.5 py-0.5 text-[7.5px] font-extrabold tracking-[0.08em] uppercase">
+                {activeProfile.discountPercent} OFF
+              </span>
+              <span className="font-mono-gv text-[10.5px] font-bold text-[#092653]">
+                {activeProfile.priceLkr}
+              </span>
+            </div>
+            <p className="text-[8.8px] font-semibold text-[#092653] mt-1">
+              {activeProfile.videoShootNote}
             </p>
           </div>
 

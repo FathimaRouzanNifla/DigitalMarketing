@@ -4,6 +4,8 @@ import {
   INTERNATIONAL_MARKET_NOTES,
   INTERNATIONAL_USD_STARTING_RATES,
   PACKAGE_COMPARISON_ROWS,
+  PACKAGES,
+  VIDEO_SHOOT_NOTE,
 } from '../../data/catalogue';
 import { PageShell } from './PageShell';
 
@@ -61,13 +63,22 @@ export const ComparisonPage: React.FC = () => {
                   const isPriceRow = idx === 0;
                   const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-[#F7F9F5]/80';
 
-                  const renderCell = (value: string, isFeatured = false) => {
+                  const renderCell = (value: string, isFeatured = false, pkgIndex?: number) => {
                     const isEmpty = value === '–';
-                    if (isPriceRow) {
+                    if (isPriceRow && typeof pkgIndex === 'number') {
+                      const pkg = PACKAGES[pkgIndex];
                       return (
-                        <span className="font-mono-gv font-bold text-[9px] text-[#092653]">
-                          {value}
-                        </span>
+                        <div className="flex flex-col items-center gap-[1.5px] leading-tight py-1">
+                          <span className="font-mono-gv text-[7px] text-[#4B5E7A] line-through">
+                            {pkg.originalPriceLkr.replace('LKR ', '')}
+                          </span>
+                          <span className="bg-[#62C900]/20 text-[#092653] px-1 py-[1px] font-extrabold text-[6.3px] tracking-[0.04em] uppercase whitespace-nowrap">
+                            {pkg.discountPercent} OFF
+                          </span>
+                          <span className="font-mono-gv font-bold text-[9.4px] text-[#092653]">
+                            {value}
+                          </span>
+                        </div>
                       );
                     }
                     if (isEmpty) {
@@ -95,23 +106,23 @@ export const ComparisonPage: React.FC = () => {
                       key={row.deliverable}
                       className={`${rowBg} border-t border-[#092653]/8`}
                     >
-                      <td className="py-[4.5px] px-2.5 text-[8px] font-semibold text-[#092653]">
+                      <td className="py-[4px] px-2.5 text-[8px] font-semibold text-[#092653]">
                         {row.deliverable}
                       </td>
-                      <td className="py-[4.5px] px-1 text-center">
-                        {renderCell(row.digitalPresence)}
+                      <td className="py-[4px] px-1 text-center">
+                        {renderCell(row.digitalPresence, false, 0)}
                       </td>
-                      <td className="py-[4.5px] px-1 text-center">
-                        {renderCell(row.growthEssentials)}
+                      <td className="py-[4px] px-1 text-center">
+                        {renderCell(row.growthEssentials, false, 1)}
                       </td>
-                      <td className="py-[4.5px] px-1 text-center bg-[#62C900]/12 border-x border-[#62C900]/30">
-                        {renderCell(row.performanceGrowth, true)}
+                      <td className="py-[4px] px-1 text-center bg-[#62C900]/12 border-x border-[#62C900]/30">
+                        {renderCell(row.performanceGrowth, true, 2)}
                       </td>
-                      <td className="py-[4.5px] px-1 text-center">
-                        {renderCell(row.businessGrowth)}
+                      <td className="py-[4px] px-1 text-center">
+                        {renderCell(row.businessGrowth, false, 3)}
                       </td>
-                      <td className="py-[4.5px] px-1 text-center">
-                        {renderCell(row.premiumGrowthPartner)}
+                      <td className="py-[4px] px-1 text-center">
+                        {renderCell(row.premiumGrowthPartner, false, 4)}
                       </td>
                     </tr>
                   );
@@ -135,8 +146,16 @@ export const ComparisonPage: React.FC = () => {
               </p>
             </div>
             <div className="text-right shrink-0">
-              <span className="font-mono-gv font-bold text-[12px] text-[#8BD93B] block whitespace-nowrap">
-                From LKR 400,000
+              <div className="flex items-center justify-end gap-1.5">
+                <span className="font-mono-gv text-[8px] text-white/60 line-through">
+                  {PACKAGES[5].originalPriceLkr}
+                </span>
+                <span className="bg-[#62C900] text-[#092653] px-1 py-0.5 text-[6.8px] font-extrabold uppercase">
+                  {PACKAGES[5].discountPercent} OFF
+                </span>
+              </div>
+              <span className="font-mono-gv font-bold text-[12px] text-[#8BD93B] block whitespace-nowrap mt-0.5">
+                From {PACKAGES[5].priceLkr}
               </span>
               <span className="text-[7.5px] uppercase tracking-widest text-white/65">
                 Consultation Scoped
@@ -145,7 +164,7 @@ export const ComparisonPage: React.FC = () => {
           </div>
 
           <p className="text-[8px] leading-[1.35] text-[#4B5E7A] border-t border-[#092653]/10 pt-1.5">
-            All prices are in LKR. Deliverables are monthly quantities. The table
+            <strong className="text-[#092653]">{VIDEO_SHOOT_NOTE}.</strong> All prices are in LKR. Deliverables are monthly quantities. The table
             represents proposed package limits and must be confirmed in the final
             client agreement.
           </p>

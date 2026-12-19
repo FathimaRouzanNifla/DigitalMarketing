@@ -28,13 +28,21 @@ import {
 test('commercial catalogue data completeness matches source specification', () => {
   assert.equal(CATALOGUE_PAGES.length, 22);
   assert.equal(PACKAGES.length, 6);
-  assert.equal(PACKAGES[0].priceLkr, 'LKR 45,000');
-  assert.equal(PACKAGES[1].priceLkr, 'LKR 75,000');
-  assert.equal(PACKAGES[2].priceLkr, 'LKR 125,000');
+  const expectedPricing = [
+    { original: 'LKR 55,000', discount: '18.18%', final: 'LKR 45,000' },
+    { original: 'LKR 100,000', discount: '25%', final: 'LKR 75,000' },
+    { original: 'LKR 150,000', discount: '16.67%', final: 'LKR 125,000' },
+    { original: 'LKR 250,000', discount: '26%', final: 'LKR 185,000' },
+    { original: 'LKR 350,000', discount: '21.43%', final: 'LKR 275,000' },
+    { original: 'LKR 500,000', discount: '20%', final: 'LKR 400,000' },
+  ];
+  expectedPricing.forEach((expected, index) => {
+    assert.equal(PACKAGES[index].originalPriceLkr, expected.original);
+    assert.equal(PACKAGES[index].discountPercent, expected.discount);
+    assert.equal(PACKAGES[index].priceLkr, expected.final);
+    assert.equal(PACKAGES[index].videoShootNote, 'Per video shoot: LKR 10,000 (10% off)');
+  });
   assert.equal(PACKAGES[2].isRecommended, true);
-  assert.equal(PACKAGES[3].priceLkr, 'LKR 185,000');
-  assert.equal(PACKAGES[4].priceLkr, 'LKR 275,000');
-  assert.equal(PACKAGES[5].priceLkr, 'LKR 400,000');
 
   assert.equal(PACKAGE_COMPARISON_ROWS.length, 15);
   assert.equal(INTERNATIONAL_USD_STARTING_RATES.length, 6);
