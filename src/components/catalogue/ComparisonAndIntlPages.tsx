@@ -16,7 +16,7 @@ import { PageShell } from './PageShell';
  */
 export const ComparisonPage: React.FC = () => {
   return (
-    <PageShell pageNumber={9} sectionLabel="09 · Package Comparison" surface="white">
+    <PageShell pageNumber={10} sectionLabel="10 · Package Comparison" surface="white">
       <div className="h-full flex flex-col justify-between">
         <div>
           <div className="flex items-end justify-between border-b border-[#092653]/12 pb-2.5">
@@ -164,7 +164,7 @@ export const ComparisonPage: React.FC = () => {
           </div>
 
           <p className="text-[8px] leading-[1.35] text-[#4B5E7A] border-t border-[#092653]/10 pt-1.5">
-            <strong className="text-[#092653]">{VIDEO_SHOOT_NOTE}.</strong> All prices are in LKR. Deliverables are monthly quantities. The table
+            <strong className="text-[#092653]">Social Starter (Page 03): LKR 29,900 / month</strong> (1 platform, 6 posts). <strong className="text-[#092653]">{VIDEO_SHOOT_NOTE}.</strong> All prices are in LKR. Deliverables are monthly quantities. The table
             represents proposed package limits and must be confirmed in the final
             client agreement.
           </p>
@@ -175,13 +175,13 @@ export const ComparisonPage: React.FC = () => {
 };
 
 /**
- * Page 10 — INTERNATIONAL MARKETS
+ * Page 11 — INTERNATIONAL MARKETS
  * Displays proposed USD starting rates and country-specific pricing as
  * strictly separate tables, plus all 4 regional pricing notes.
  */
 export const InternationalPage: React.FC = () => {
   return (
-    <PageShell pageNumber={10} sectionLabel="10 · International Markets" surface="offwhite">
+    <PageShell pageNumber={11} sectionLabel="11 · International Markets" surface="offwhite">
       <div className="h-full flex flex-col justify-between">
         {/* Header */}
         <div className="border-b border-[#092653]/12 pb-3">

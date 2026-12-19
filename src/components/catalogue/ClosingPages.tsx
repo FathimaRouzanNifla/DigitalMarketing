@@ -5,6 +5,7 @@ import {
   BRAND,
   COMMERCIAL_POLICIES,
   PACKAGE_RECOMMENDATIONS,
+  VIDEO_SHOOT_PAGE_INDEX,
 } from '../../data/catalogue';
 import { getRecommendationById } from '../../utils/catalogueNavigation';
 import { GenVibeLogo } from './GenVibeBrand';
@@ -17,7 +18,7 @@ import { PageShell } from './PageShell';
 export const TermsPartOnePage: React.FC = () => {
   const firstPolicies = COMMERCIAL_POLICIES.slice(0, 9);
   return (
-    <PageShell pageNumber={19} sectionLabel="19 · Commercial Terms (I)" surface="white">
+    <PageShell pageNumber={22} sectionLabel="22 · Commercial Terms (I)" surface="white">
       <div className="h-full flex flex-col justify-between">
         <div>
           <p className="text-[9px] font-bold tracking-[0.24em] uppercase text-[#62C900]">
@@ -50,7 +51,7 @@ export const TermsPartOnePage: React.FC = () => {
 
         <div className="bg-[#F7F9F5] border border-[#092653]/10 px-4 py-3 flex items-center justify-between">
           <span className="text-[8.5px] text-[#4B5E7A]">
-            Continued on Page 20: Software, Website Scope, Taxes, Currency &amp; Additional Conditions.
+            Continued on Page 23: Software, Website Scope, Taxes, Currency &amp; Additional Conditions.
           </span>
           <span className="font-mono-gv text-[8.5px] font-bold text-[#092653] shrink-0">
             01–09 OF 14
@@ -68,7 +69,7 @@ export const TermsPartOnePage: React.FC = () => {
 export const TermsPartTwoPage: React.FC = () => {
   const remainingPolicies = COMMERCIAL_POLICIES.slice(9);
   return (
-    <PageShell pageNumber={20} sectionLabel="20 · Commercial Terms (II)" surface="offwhite">
+    <PageShell pageNumber={23} sectionLabel="23 · Commercial Terms (II)" surface="offwhite">
       <div className="h-full flex flex-col justify-between">
         <div>
           <div className="flex items-end justify-between border-b border-[#092653]/12 pb-3">
@@ -154,7 +155,7 @@ export const RecommendationPage: React.FC<RecommendationPageProps> = ({
   const activeProfile = getRecommendationById(selectedRecId);
 
   return (
-    <PageShell pageNumber={21} sectionLabel="21 · Package Guide" surface="white">
+    <PageShell pageNumber={27} sectionLabel="27 · Package Guide" surface="white">
       <div className="h-full flex flex-col justify-between">
         <div>
           <p className="text-[9px] font-bold tracking-[0.22em] uppercase text-[#62C900]">
@@ -263,9 +264,22 @@ export const RecommendationPage: React.FC<RecommendationPageProps> = ({
                 {activeProfile.priceLkr}
               </span>
             </div>
-            <p className="text-[8.8px] font-semibold text-[#092653] mt-1">
-              {activeProfile.videoShootNote}
-            </p>
+            {onNavigatePage && !isPreview ? (
+              <button
+                type="button"
+                onClick={() => onNavigatePage(VIDEO_SHOOT_PAGE_INDEX)}
+                onPointerDown={(e) => e.stopPropagation()}
+                onMouseDown={(e) => e.stopPropagation()}
+                onTouchStart={(e) => e.stopPropagation()}
+                className="text-[8.8px] font-semibold text-[#092653] hover:text-[#62C900] underline decoration-[#62C900]/70 underline-offset-2 mt-1 transition-colors cursor-pointer block text-left"
+              >
+                {activeProfile.videoShootNote}
+              </button>
+            ) : (
+              <p className="text-[8.8px] font-semibold text-[#092653] mt-1">
+                {activeProfile.videoShootNote}
+              </p>
+            )}
           </div>
 
           {onNavigatePage && !isPreview && (
@@ -293,7 +307,7 @@ export const RecommendationPage: React.FC<RecommendationPageProps> = ({
  */
 export const BackCoverPage: React.FC = () => {
   return (
-    <PageShell pageNumber={22} sectionLabel="Back Cover" surface="white" hideChrome>
+    <PageShell pageNumber={28} sectionLabel="Back Cover" surface="white" hideChrome>
       <div className="relative w-full h-full bg-[#092653] text-white flex flex-col justify-between overflow-hidden p-12">
         {/* Minimalist Luxury Geometric Closing Artwork */}
         <svg

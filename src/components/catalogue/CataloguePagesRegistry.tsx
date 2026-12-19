@@ -14,6 +14,7 @@ import {
   Package04Poster,
   Package05Poster,
   Package06Poster,
+  SocialStarterPoster,
 } from './PackagePosters';
 import {
   AddOnsPartOnePage,
@@ -25,6 +26,13 @@ import {
   SeoServicesPartTwoPage,
   SocialMediaServicesPage,
 } from './ServiceCatalogPages';
+import {
+  AdditionalVideoServicesPage,
+  VideoProductionPackagesPage,
+  VideoTermsPartOnePage,
+  VideoTermsPartThreePage,
+  VideoTermsPartTwoPage,
+} from './VideoProductionPages';
 
 export interface RenderPageOptions {
   selectedRecId?: string;
@@ -34,7 +42,7 @@ export interface RenderPageOptions {
 }
 
 /**
- * Renders any of the 22 individually art-directed A4 publication pages by 0-based index.
+ * Renders any of the 28 individually art-directed A4 publication pages by 0-based index.
  */
 export function renderCataloguePageByIndex(
   index: number,
@@ -46,42 +54,54 @@ export function renderCataloguePageByIndex(
     case 1:
       return <IntroPage onNavigatePage={options.onNavigatePage} isPreview={options.isPreview} />;
     case 2:
-      return <Package01Poster />;
+      return <SocialStarterPoster />;
     case 3:
-      return <Package02Poster />;
+      return <Package01Poster onNavigatePage={options.onNavigatePage} isPreview={options.isPreview} />;
     case 4:
-      return <Package03Poster />;
+      return <Package02Poster onNavigatePage={options.onNavigatePage} isPreview={options.isPreview} />;
     case 5:
-      return <Package04Poster />;
+      return <Package03Poster onNavigatePage={options.onNavigatePage} isPreview={options.isPreview} />;
     case 6:
-      return <Package05Poster />;
+      return <Package04Poster onNavigatePage={options.onNavigatePage} isPreview={options.isPreview} />;
     case 7:
-      return <Package06Poster />;
+      return <Package05Poster onNavigatePage={options.onNavigatePage} isPreview={options.isPreview} />;
     case 8:
-      return <ComparisonPage />;
+      return <Package06Poster onNavigatePage={options.onNavigatePage} isPreview={options.isPreview} />;
     case 9:
-      return <InternationalPage />;
+      return <ComparisonPage onNavigatePage={options.onNavigatePage} isPreview={options.isPreview} />;
     case 10:
-      return <SocialMediaServicesPage />;
+      return <InternationalPage />;
     case 11:
-      return <SeoServicesPartOnePage />;
+      return <SocialMediaServicesPage />;
     case 12:
-      return <SeoServicesPartTwoPage />;
+      return <SeoServicesPartOnePage />;
     case 13:
-      return <AdvertisingServicesPage />;
+      return <SeoServicesPartTwoPage />;
     case 14:
-      return <BrandingServicesPage />;
+      return <AdvertisingServicesPage />;
     case 15:
-      return <AnalyticsServicesPage />;
+      return <BrandingServicesPage />;
     case 16:
-      return <AddOnsPartOnePage />;
+      return <AnalyticsServicesPage />;
     case 17:
-      return <AddOnsPartTwoPage />;
+      return <AddOnsPartOnePage />;
     case 18:
-      return <TermsPartOnePage />;
+      return <AddOnsPartTwoPage />;
     case 19:
-      return <TermsPartTwoPage />;
+      return <VideoProductionPackagesPage />;
     case 20:
+      return <AdditionalVideoServicesPage />;
+    case 21:
+      return <TermsPartOnePage />;
+    case 22:
+      return <TermsPartTwoPage />;
+    case 23:
+      return <VideoTermsPartOnePage />;
+    case 24:
+      return <VideoTermsPartTwoPage />;
+    case 25:
+      return <VideoTermsPartThreePage />;
+    case 26:
       return (
         <RecommendationPage
           selectedRecId={options.selectedRecId}
@@ -90,7 +110,7 @@ export function renderCataloguePageByIndex(
           isPreview={options.isPreview}
         />
       );
-    case 21:
+    case 27:
       return <BackCoverPage />;
     default:
       return <CoverPage onNavigatePage={options.onNavigatePage} isPreview={options.isPreview} />;

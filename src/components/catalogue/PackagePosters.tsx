@@ -1,17 +1,198 @@
 import React from 'react';
 import { Check, Minus, Video } from 'lucide-react';
-import { PACKAGES } from '../../data/catalogue';
+import {
+  PACKAGES,
+  SOCIAL_STARTER_PACKAGE,
+  VIDEO_SHOOT_PAGE_INDEX,
+} from '../../data/catalogue';
 import { PageShell } from './PageShell';
+
+interface PackagePosterProps {
+  onNavigatePage?: (pageIndex: number) => void;
+  isPreview?: boolean;
+}
+
+const VideoShootLink: React.FC<{
+  label: string;
+  onNavigatePage?: (pageIndex: number) => void;
+  isPreview?: boolean;
+  textClassName?: string;
+}> = ({ label, onNavigatePage, isPreview = false, textClassName = 'text-[9.5px]' }) => {
+  if (!onNavigatePage || isPreview) {
+    return (
+      <span className={`${textClassName} font-semibold text-[#092653] inline-flex items-center gap-1.5`}>
+        <Video className="w-3.5 h-3.5 text-[#62C900] shrink-0" strokeWidth={2.25} />
+        <span>{label}</span>
+      </span>
+    );
+  }
+  return (
+    <button
+      type="button"
+      onClick={() => onNavigatePage(VIDEO_SHOOT_PAGE_INDEX)}
+      onPointerDown={(e) => e.stopPropagation()}
+      onMouseDown={(e) => e.stopPropagation()}
+      onTouchStart={(e) => e.stopPropagation()}
+      className={`${textClassName} font-semibold text-[#092653] hover:text-[#62C900] transition-colors inline-flex items-center gap-1.5 cursor-pointer text-left underline decoration-[#62C900]/70 underline-offset-2`}
+    >
+      <Video className="w-3.5 h-3.5 text-[#62C900] shrink-0" strokeWidth={2.25} />
+      <span>{label}</span>
+    </button>
+  );
+};
+
+/**
+ * Page 03 — SOCIAL STARTER (Entry-Level Social Media Package)
+ * Positioned before all existing monthly packages without altering any existing tier.
+ */
+export const SocialStarterPoster: React.FC = () => {
+  const pkg = SOCIAL_STARTER_PACKAGE;
+  return (
+    <PageShell pageNumber={pkg.pageNumber} sectionLabel="Monthly Packages · Social Starter" surface="white">
+      <div className="relative h-full flex flex-col justify-between">
+        {/* Top Masthead */}
+        <div className="flex items-start justify-between border-b border-[#092653]/12 pb-4">
+          <div className="max-w-[345px]">
+            <p className="text-[9px] font-bold tracking-[0.22em] uppercase text-[#62C900]">
+              {pkg.badge}
+            </p>
+            <h2 className="mt-1.5 font-sans-gv font-extrabold text-[33px] leading-[1.02] tracking-[-0.03em] text-[#092653]">
+              {pkg.name}
+            </h2>
+            <p className="mt-2.5 text-[10.5px] leading-[1.52] text-[#142D4E]/90">
+              {pkg.description}
+            </p>
+          </div>
+          <div className="text-right select-none border border-[#62C900]/45 bg-[#F7F9F5] px-3.5 py-2.5 shrink-0">
+            <span className="text-[7.5px] font-bold tracking-[0.2em] uppercase text-[#62C900] block">
+              SOCIAL
+            </span>
+            <span className="font-editorial font-bold text-[21px] leading-none text-[#092653] block mt-1">
+              Starter
+            </span>
+          </div>
+        </div>
+
+        {/* Monthly Price Band */}
+        <div className="my-4 py-4.5 px-6 bg-[#092653] text-white flex items-center justify-between gap-4">
+          <div>
+            <p className="text-[8.5px] font-bold tracking-[0.22em] uppercase text-[#8BD93B]">
+              MONTHLY PRICE
+            </p>
+            <p className="mt-1 font-mono-gv font-bold text-[36px] leading-none tracking-[-0.02em] text-white whitespace-nowrap">
+              {pkg.priceLkr}
+            </p>
+          </div>
+          <div className="text-right shrink-0">
+            <span className="inline-block bg-[#62C900] text-[#092653] px-3 py-1 text-[9px] font-extrabold tracking-[0.18em] uppercase">
+              {pkg.billingCycle}
+            </span>
+            <p className="mt-1.5 text-[9px] text-white/80">
+              1 Platform · 6 Posts / Month
+            </p>
+          </div>
+        </div>
+
+        {/* Deliverables Table */}
+        <div className="mb-4">
+          <div className="flex items-center justify-between mb-1.5">
+            <h3 className="text-[9.5px] font-bold tracking-[0.18em] uppercase text-[#092653]">
+              Deliverables
+            </h3>
+            <span className="font-mono-gv text-[8px] font-semibold text-[#62C900]">
+              MONTHLY SNAPSHOT
+            </span>
+          </div>
+          <div className="border border-[#092653]/15 overflow-hidden bg-white">
+            <table className="w-full border-collapse">
+              <thead>
+                <tr className="bg-[#142D4E] text-white">
+                  <th className="py-1.5 px-3 text-[7.8px] font-bold tracking-[0.14em] uppercase text-left">
+                    Deliverable
+                  </th>
+                  <th className="py-1.5 px-3 text-[7.8px] font-bold tracking-[0.14em] uppercase text-right">
+                    Included
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {pkg.deliverables.map((row, idx) => (
+                  <tr
+                    key={row.label}
+                    className={`border-t border-[#092653]/8 ${
+                      idx % 2 === 0 ? 'bg-white' : 'bg-[#F7F9F5]/80'
+                    }`}
+                  >
+                    <td className="py-1.5 px-3 text-[9.5px] font-medium text-[#092653]">
+                      {row.label}
+                    </td>
+                    <td className="py-1.5 px-3 text-right font-mono-gv font-bold text-[9.5px] text-[#092653]">
+                      {row.value}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Includes vs Not Included */}
+        <div className="grid grid-cols-12 gap-5 flex-1 min-h-0">
+          <div className="col-span-6 flex flex-col">
+            <h3 className="text-[9.5px] font-bold tracking-[0.18em] uppercase text-[#092653] pb-1.5 border-b border-[#092653]/15">
+              Package Includes
+            </h3>
+            <ul className="mt-2.5 space-y-2">
+              {pkg.included.map((item) => (
+                <li key={item} className="flex items-start gap-2 text-[9.8px] leading-[1.42] text-[#142D4E]">
+                  <Check className="w-3.5 h-3.5 text-[#62C900] shrink-0 mt-0.5" strokeWidth={2.75} />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="col-span-6 bg-[#F7F9F5]/80 border border-[#092653]/10 p-3.5 flex flex-col">
+            <h3 className="text-[9.5px] font-bold tracking-[0.18em] uppercase text-[#142D4E]/80 pb-1.5 border-b border-[#092653]/12">
+              Not Included
+            </h3>
+            <ul className="mt-2.5 space-y-2">
+              {pkg.notIncluded.map((item) => (
+                <li key={item} className="flex items-start gap-2 text-[9.5px] leading-[1.4] text-[#4B5E7A]">
+                  <Minus className="w-3.5 h-3.5 text-[#94A3B8] shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Footer Band */}
+        <div className="mt-3 pt-3 border-t border-[#092653]/15 flex items-center justify-between gap-4">
+          <p className="font-editorial italic text-[13px] text-[#092653]">
+            Establish a consistent social media presence at an accessible entry rate.
+          </p>
+          <span className="text-[8.5px] font-mono-gv font-semibold text-[#092653]/65 uppercase whitespace-nowrap shrink-0">
+            LKR · SRI LANKA
+          </span>
+        </div>
+      </div>
+    </PageShell>
+  );
+};
 
 /**
  * Page 03 — Package 01: DIGITAL PRESENCE
  * Art direction: Minimalist, elegant, spacious Swiss poster with oversized 01,
  * strong green price emphasis, navy headline, approachable clarity.
  */
-export const Package01Poster: React.FC = () => {
+export const Package01Poster: React.FC<PackagePosterProps> = ({
+  onNavigatePage,
+  isPreview = false,
+}) => {
   const pkg = PACKAGES[0];
   return (
-    <PageShell pageNumber={3} sectionLabel="Package 01 · Entry Tier" surface="white">
+    <PageShell pageNumber={pkg.pageNumber} sectionLabel="Package 01 · Entry Tier" surface="white">
       <div className="relative h-full flex flex-col justify-between">
         {/* Top Editorial Masthead + Oversized 01 */}
         <div className="flex items-start justify-between border-b border-[#092653]/12 pb-5">
@@ -121,9 +302,13 @@ export const Package01Poster: React.FC = () => {
         </div>
 
         {/* Video Shoot Rate Note */}
-        <div className="mt-4 bg-[#F7F9F5] border-l-2 border-[#62C900] px-3.5 py-2 flex items-center gap-2 text-[10px] font-semibold text-[#092653]">
-          <Video className="w-3.5 h-3.5 text-[#62C900] shrink-0" strokeWidth={2.25} />
-          <span>{pkg.videoShootNote}</span>
+        <div className="mt-4 bg-[#F7F9F5] border-l-2 border-[#62C900] px-3.5 py-2 flex items-center">
+          <VideoShootLink
+            label={pkg.videoShootNote}
+            onNavigatePage={onNavigatePage}
+            isPreview={isPreview}
+            textClassName="text-[10px]"
+          />
         </div>
 
         {/* Bottom Positioning Band */}
@@ -150,10 +335,13 @@ export const Package01Poster: React.FC = () => {
  * Art direction: Energetic composition with diagonal geometry, layered typography,
  * visual movement, clear breakdown showing expansion beyond Digital Presence.
  */
-export const Package02Poster: React.FC = () => {
+export const Package02Poster: React.FC<PackagePosterProps> = ({
+  onNavigatePage,
+  isPreview = false,
+}) => {
   const pkg = PACKAGES[1];
   return (
-    <PageShell pageNumber={4} sectionLabel="Package 02 · Expansion Tier" surface="offwhite">
+    <PageShell pageNumber={pkg.pageNumber} sectionLabel="Package 02 · Expansion Tier" surface="offwhite">
       <div className="relative h-full flex flex-col justify-between overflow-hidden">
         {/* Diagonal Geometric Visual Anchor */}
         <svg
@@ -253,10 +441,12 @@ export const Package02Poster: React.FC = () => {
           </div>
 
           <div className="mt-3 pt-2.5 border-t border-[#092653]/10 space-y-1.5">
-            <div className="flex items-center gap-2 text-[9.8px] font-semibold text-[#092653]">
-              <Video className="w-3.5 h-3.5 text-[#62C900] shrink-0" strokeWidth={2.25} />
-              <span>{pkg.videoShootNote}</span>
-            </div>
+            <VideoShootLink
+              label={pkg.videoShootNote}
+              onNavigatePage={onNavigatePage}
+              isPreview={isPreview}
+              textClassName="text-[9.8px]"
+            />
             <p className="text-[9.2px] text-[#4B5E7A]">
               <strong className="text-[#092653]">Note: </strong>
               {pkg.note}
@@ -283,10 +473,13 @@ export const Package02Poster: React.FC = () => {
  * Art direction: Striking navy and green editorial composition, powerful LKR 125,000
  * price treatment, sophisticated recommendation marker, coordinated 3-pillar layout.
  */
-export const Package03Poster: React.FC = () => {
+export const Package03Poster: React.FC<PackagePosterProps> = ({
+  onNavigatePage,
+  isPreview = false,
+}) => {
   const pkg = PACKAGES[2];
   return (
-    <PageShell pageNumber={5} sectionLabel="Package 03 · Core Solution" surface="white">
+    <PageShell pageNumber={pkg.pageNumber} sectionLabel="Package 03 · Core Solution" surface="white">
       <div className="relative h-full flex flex-col justify-between">
         {/* Hero Architectural Navy Showcase Block */}
         <div className="relative bg-[#092653] text-white p-6 overflow-hidden">
@@ -395,10 +588,12 @@ export const Package03Poster: React.FC = () => {
         {/* Footer Exclusion & Centrepiece Positioning */}
         <div className="border-t-2 border-[#62C900] pt-2.5 flex items-center justify-between gap-4">
           <div className="space-y-0.5">
-            <div className="flex items-center gap-1.5 text-[9.5px] font-semibold text-[#092653]">
-              <Video className="w-3.5 h-3.5 text-[#62C900] shrink-0" strokeWidth={2.25} />
-              <span>{pkg.videoShootNote}</span>
-            </div>
+            <VideoShootLink
+              label={pkg.videoShootNote}
+              onNavigatePage={onNavigatePage}
+              isPreview={isPreview}
+              textClassName="text-[9.5px]"
+            />
             <p className="text-[9px] font-semibold text-[#142D4E]">
               Note: <span className="font-normal text-[#4B5E7A]">{pkg.note}</span>
             </p>
@@ -422,7 +617,10 @@ export const Package03Poster: React.FC = () => {
  * Art direction: Structured editorial grid, multiple information zones,
  * refined scale/coordination geometry, visually dominant price.
  */
-export const Package04Poster: React.FC = () => {
+export const Package04Poster: React.FC<PackagePosterProps> = ({
+  onNavigatePage,
+  isPreview = false,
+}) => {
   const pkg = PACKAGES[3];
   const zones = [
     {
@@ -444,7 +642,7 @@ export const Package04Poster: React.FC = () => {
   ];
 
   return (
-    <PageShell pageNumber={6} sectionLabel="Package 04 · Multi-Channel Scale" surface="offwhite">
+    <PageShell pageNumber={pkg.pageNumber} sectionLabel="Package 04 · Multi-Channel Scale" surface="offwhite">
       <div className="h-full flex flex-col justify-between">
         {/* Top Structured Grid Header */}
         <div className="grid grid-cols-12 gap-4 items-stretch border-b border-[#092653]/15 pb-4">
@@ -518,10 +716,12 @@ export const Package04Poster: React.FC = () => {
         {/* Coordination Graphic Strip + Positioning */}
         <div className="bg-white border border-[#092653]/12 px-4 py-3 flex items-center justify-between gap-4">
           <div className="space-y-0.5">
-            <div className="flex items-center gap-1.5 text-[9.5px] font-semibold text-[#092653]">
-              <Video className="w-3.5 h-3.5 text-[#62C900] shrink-0" strokeWidth={2.25} />
-              <span>{pkg.videoShootNote}</span>
-            </div>
+            <VideoShootLink
+              label={pkg.videoShootNote}
+              onNavigatePage={onNavigatePage}
+              isPreview={isPreview}
+              textClassName="text-[9.5px]"
+            />
             <p className="text-[9px] text-[#4B5E7A]">
               <strong className="text-[#092653]">Note: </strong>
               {pkg.note}
@@ -547,10 +747,13 @@ export const Package04Poster: React.FC = () => {
  * Art direction: Luxury-inspired executive publication design, refined serif typography,
  * generous whitespace, sophisticated framing.
  */
-export const Package05Poster: React.FC = () => {
+export const Package05Poster: React.FC<PackagePosterProps> = ({
+  onNavigatePage,
+  isPreview = false,
+}) => {
   const pkg = PACKAGES[4];
   return (
-    <PageShell pageNumber={7} sectionLabel="Package 05 · Executive Partner" surface="white">
+    <PageShell pageNumber={pkg.pageNumber} sectionLabel="Package 05 · Executive Partner" surface="white">
       <div className="h-full border border-[#092653]/18 p-6 flex flex-col justify-between bg-[#FFFFFF]">
         {/* Executive Monograph Title */}
         <div className="text-center border-b border-[#092653]/12 pb-5">
@@ -612,10 +815,12 @@ export const Package05Poster: React.FC = () => {
         {/* Executive Footer Block */}
         <div className="bg-[#F7F9F5] border-t-2 border-[#092653] px-5 py-3.5 flex items-center justify-between gap-4">
           <div className="space-y-0.5">
-            <div className="flex items-center gap-1.5 text-[9.4px] font-semibold text-[#092653]">
-              <Video className="w-3.5 h-3.5 text-[#62C900] shrink-0" strokeWidth={2.25} />
-              <span>{pkg.videoShootNote}</span>
-            </div>
+            <VideoShootLink
+              label={pkg.videoShootNote}
+              onNavigatePage={onNavigatePage}
+              isPreview={isPreview}
+              textClassName="text-[9.4px]"
+            />
             <p className="font-editorial italic text-[13px] text-[#092653] font-medium">
               {pkg.positioning}
             </p>
@@ -637,10 +842,13 @@ export const Package05Poster: React.FC = () => {
  * Art direction: Executive-level bespoke edition, restrained geometric graphics,
  * sophisticated editorial typography communicating scale and SLA governance.
  */
-export const Package06Poster: React.FC = () => {
+export const Package06Poster: React.FC<PackagePosterProps> = ({
+  onNavigatePage,
+  isPreview = false,
+}) => {
   const pkg = PACKAGES[5];
   return (
-    <PageShell pageNumber={8} sectionLabel="Package 06 · Bespoke Enterprise" surface="offwhite">
+    <PageShell pageNumber={pkg.pageNumber} sectionLabel="Package 06 · Bespoke Enterprise" surface="offwhite">
       <div className="h-full flex flex-col justify-between">
         {/* Top Executive Architectural Header */}
         <div className="bg-[#092653] text-white p-7 relative overflow-hidden">
@@ -736,10 +944,12 @@ export const Package06Poster: React.FC = () => {
             <p className="text-[8.5px] font-bold tracking-[0.2em] uppercase text-[#62C900]">
               COMMERCIAL SCOPING &amp; PRICING
             </p>
-            <div className="flex items-center gap-1.5 text-[9.8px] font-semibold text-[#092653]">
-              <Video className="w-3.5 h-3.5 text-[#62C900] shrink-0" strokeWidth={2.25} />
-              <span>{pkg.videoShootNote}</span>
-            </div>
+            <VideoShootLink
+              label={pkg.videoShootNote}
+              onNavigatePage={onNavigatePage}
+              isPreview={isPreview}
+              textClassName="text-[9.8px]"
+            />
             <p className="text-[9.8px] font-medium text-[#142D4E] leading-[1.4]">
               {pkg.pricingNote}
             </p>

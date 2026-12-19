@@ -29,35 +29,74 @@ export const SERVICE_CATEGORIES_OVERVIEW: ServiceCategoryOverview[] = [
     number: '01',
     title: 'Social Media & Content',
     summary: 'Social media management, content planning, creative design, captions, scheduling and content production.',
-    pageNumber: 11,
+    pageNumber: 12,
   },
   {
     number: '02',
     title: 'SEO & Online Visibility',
     summary: 'Search engine optimisation, local SEO, website visibility and Google Business Profile support.',
-    pageNumber: 12,
+    pageNumber: 13,
   },
   {
     number: '03',
     title: 'Digital Advertising & Lead Generation',
     summary: 'Paid advertising, campaign management, audience targeting, campaign optimisation and lead-generation support.',
-    pageNumber: 14,
+    pageNumber: 15,
   },
   {
     number: '04',
     title: 'Branding & Creative',
     summary: 'Brand development, online branding, visual consistency, marketing content and creative design.',
-    pageNumber: 15,
+    pageNumber: 16,
   },
   {
     number: '05',
     title: 'Analytics & Reporting',
     summary: 'Marketing performance measurement, website analytics, tracking implementation and reporting.',
-    pageNumber: 16,
+    pageNumber: 17,
   },
 ];
 
-export const VIDEO_SHOOT_NOTE = 'Per video shoot: LKR 10,000 (10% off)';
+export interface SocialStarterDeliverable {
+  label: string;
+  value: string;
+}
+
+export const SOCIAL_STARTER_PACKAGE = {
+  id: 'social-starter',
+  badge: 'ENTRY SOCIAL PACKAGE',
+  name: 'SOCIAL STARTER',
+  priceLkr: 'LKR 29,900',
+  billingCycle: 'PER MONTH',
+  pageNumber: 3,
+  description:
+    'An affordable entry-level package designed for businesses looking to establish a consistent social media presence.',
+  deliverables: [
+    { label: 'Platforms', value: '1' },
+    { label: 'Monthly Posts', value: '6' },
+    { label: 'Video Edits', value: '0' },
+    { label: 'Stories', value: '0' },
+    { label: 'Ad Campaigns', value: '0' },
+    { label: 'Community Management', value: 'No' },
+  ] as SocialStarterDeliverable[],
+  included: [
+    'Management of one selected social media platform.',
+    'Six professionally designed social media posts per month.',
+    'Basic content planning.',
+    'Content scheduling and publishing.',
+    'Brand-aligned graphic designs.',
+  ],
+  notIncluded: [
+    'Video production and editing.',
+    'Story creation and publishing.',
+    'Paid advertising campaign management.',
+    'Community management, including comment and inbox handling.',
+    'Advertising and boosting budgets.',
+  ],
+} as const;
+
+export const VIDEO_SHOOT_NOTE = 'See video shoot details (click here)';
+export const VIDEO_SHOOT_PAGE_INDEX = 19; // Page 20 (0-based index)
 
 export interface PackageData {
   id: string;
@@ -91,7 +130,7 @@ export const PACKAGES: PackageData[] = [
     discountPercent: '18.18%',
     priceLkr: 'LKR 45,000',
     billingCycle: 'PER MONTH',
-    pageNumber: 3,
+    pageNumber: 4,
     bestFor: 'Startups and small businesses establishing a consistent online presence.',
     includedTitle: 'Included services',
     included: [
@@ -122,7 +161,7 @@ export const PACKAGES: PackageData[] = [
     discountPercent: '25%',
     priceLkr: 'LKR 75,000',
     billingCycle: 'PER MONTH',
-    pageNumber: 4,
+    pageNumber: 5,
     bestFor: 'Growing businesses that need stronger content output and improved online visibility.',
     includedTitle: 'Included services',
     included: [
@@ -153,7 +192,7 @@ export const PACKAGES: PackageData[] = [
     discountPercent: '16.67%',
     priceLkr: 'LKR 125,000',
     billingCycle: 'PER MONTH',
-    pageNumber: 5,
+    pageNumber: 6,
     isRecommended: true,
     recommendedLabel: 'RECOMMENDED CORE PACKAGE',
     bestFor: 'Growing and established businesses that want social media, SEO and paid advertising working together.',
@@ -189,7 +228,7 @@ export const PACKAGES: PackageData[] = [
     discountPercent: '26%',
     priceLkr: 'LKR 185,000',
     billingCycle: 'PER MONTH',
-    pageNumber: 6,
+    pageNumber: 7,
     bestFor: 'Established businesses seeking multi-channel marketing and lead generation.',
     includedTitle: 'Included services',
     included: [
@@ -224,7 +263,7 @@ export const PACKAGES: PackageData[] = [
     discountPercent: '21.43%',
     priceLkr: 'LKR 275,000',
     billingCycle: 'PER MONTH',
-    pageNumber: 7,
+    pageNumber: 8,
     bestFor: 'Businesses requiring a coordinated outsourced marketing team.',
     includedTitle: 'Included services',
     included: [
@@ -260,7 +299,7 @@ export const PACKAGES: PackageData[] = [
     discountPercent: '20%',
     priceLkr: 'LKR 400,000',
     billingCycle: 'PER MONTH',
-    pageNumber: 8,
+    pageNumber: 9,
     bestFor: 'Multi-location businesses, larger organisations and companies with complex marketing requirements.',
     includedTitle: 'Possible services',
     included: [
@@ -673,6 +712,230 @@ export interface PackageRecommendationProfile {
   pageNumber: number;
 }
 
+export interface VideoProductionPackage {
+  name: string;
+  description: string;
+  priceLkr: string;
+}
+
+export const VIDEO_PRODUCTION_PACKAGES: VideoProductionPackage[] = [
+  {
+    name: 'Business Shoot (Raw)',
+    description: 'Professional business video shooting with usable raw footage delivery.',
+    priceLkr: '20,000',
+  },
+  {
+    name: 'Social Content Production',
+    description: 'Video shooting and production for social media content.',
+    priceLkr: '40,000',
+  },
+  {
+    name: 'Brand Content Production',
+    description:
+      'Professional brand-focused video production showcasing products, services and brand identity.',
+    priceLkr: '50,000',
+  },
+  {
+    name: 'Corporate & Commercial',
+    description: 'Corporate videos, promotional commercials and customised business productions.',
+    priceLkr: 'Custom Quote',
+  },
+];
+
+export const VIDEO_FOOTAGE_POLICY = {
+  clientSupplied: {
+    title: 'Client-Supplied Footage',
+    paragraphs: [
+      'When clients provide their own usable video footage, no separate video shooting fee is required.',
+      'Editing charges apply only if video editing is not already included in their selected package.',
+    ],
+  },
+  genvibeShooting: {
+    title: 'GenVibe Video Shooting',
+    paragraphs: [
+      'When clients require GenVibe Solutions to arrange professional video shooting, the applicable video production package or customised quotation must be selected and paid for separately, unless shooting is explicitly included in an agreed package.',
+      'The final quotation depends on shooting duration, locations, equipment, crew requirements and agreed deliverables.',
+      'All charges must be communicated and approved before production begins.',
+    ],
+  },
+} as const;
+
+export interface AdditionalVideoService {
+  service: string;
+  feeLkr: string;
+}
+
+export const ADDITIONAL_VIDEO_SERVICES: AdditionalVideoService[] = [
+  { service: 'Basic Short-Video Editing', feeLkr: '5,000 / video' },
+  { service: 'Advanced Video Editing', feeLkr: '7,500 / video' },
+  { service: 'Promotional Video Editing', feeLkr: 'From 10,000 / video' },
+  { service: 'Script Writing', feeLkr: 'From 2,500' },
+  { service: 'Storyboard Development', feeLkr: 'From 5,000' },
+  { service: 'Additional Subtitle Language', feeLkr: 'From 1,500 / video' },
+  { service: 'Voice-over', feeLkr: 'From 5,000' },
+  { service: 'Motion Graphics', feeLkr: 'From 10,000' },
+  { service: 'Additional Shoot Hour', feeLkr: 'From 3,000 (subject to agreement)' },
+  { service: 'Extra Camera Operator / Photography', feeLkr: 'Custom Quote' },
+  { service: 'Drone / Talent / Specialist Equipment', feeLkr: 'Custom Quote' },
+  { service: 'Location Rental / Extra Travel', feeLkr: 'Separately Quoted' },
+  { service: 'Urgent Editing', feeLkr: 'From 25% surcharge' },
+];
+
+export const ADDITIONAL_VIDEO_CONDITIONS: string[] = [
+  'Add-on charges apply only when the requested service is outside the selected package.',
+  'Client-provided footage does not attract a separate shooting fee.',
+  'Editing charges apply separately when editing is not included in the selected package.',
+  'Additional shooting hours, locations, travel and equipment are quoted separately.',
+  'Third-party costs must be communicated before booking.',
+  'Urgent editing is subject to availability and attracts a minimum 25% surcharge on the applicable editing fee.',
+  'All additional services require written client approval before commencement.',
+];
+
+export interface VideoTermSection {
+  number: string;
+  title: string;
+  body?: string;
+  bullets?: string[];
+  table?: {
+    headers: [string, string];
+    rows: [string, string][];
+    note?: string;
+  };
+}
+
+export const VIDEO_DELIVERY_TIMELINES: [string, string][] = [
+  ['Usable Raw Footage', '2–3 Working Days'],
+  ['Standard Edited Videos', '5–7 Working Days'],
+  ['Promotional Video Edits', '7–10 Working Days'],
+  ['Corporate & Commercial Projects', 'As Agreed'],
+  ['Revision Requests', 'Normally 2–3 Working Days per Round'],
+];
+
+export const VIDEO_STORAGE_RETENTION: [string, string][] = [
+  ['Raw Footage and Editable Working Files', '60 Days'],
+  ['Final Delivered Videos', '90 Days'],
+];
+
+export const VIDEO_PRODUCTION_TERMS: VideoTermSection[] = [
+  {
+    number: '01',
+    title: 'Booking and Acceptance',
+    body: "A booking is confirmed only after the client approves the written quotation or service agreement and pays the agreed advance payment. Electronic approval may be accepted where legally valid. Shoot dates remain subject to crew, equipment and location availability. Changes to the approved scope must be agreed upon in writing.",
+  },
+  {
+    number: '02',
+    title: 'Payment and Pricing',
+    bullets: [
+      'Standalone video production projects: 50% advance and 50% before final delivery.',
+      'Monthly service packages: Payment in advance for each billing month.',
+      'All prices are quoted in LKR unless otherwise specified.',
+      'Applicable taxes, if any, must be disclosed in the quotation.',
+      'Advertising, boosting and media placement budgets are separate and paid by the client.',
+      'Additional services and third-party expenses are charged separately where applicable.',
+      'Additional work requires prior written client approval.',
+    ],
+  },
+  {
+    number: '03',
+    title: 'Client-Supplied Footage and Shooting Charges',
+    body: 'Clients may provide their own footage for editing and post-production without paying a separate shooting fee. Editing fees apply if editing is not included in the selected package. If GenVibe Solutions arranges professional video shooting, the applicable production package or customised quotation applies. Shooting and editing charges must be clearly identified in the quotation.',
+  },
+  {
+    number: '04',
+    title: 'Cancellation and Rescheduling',
+    bullets: [
+      'At least 72 hours before the shoot: One free reschedule, subject to availability.',
+      'Between 24 and 72 hours: Reasonable, demonstrable non-recoverable costs may be deducted.',
+      'Less than 24 hours: Actual committed costs may be charged.',
+      'Once production begins, reasonable costs for completed work and commitments may apply.',
+      'If GenVibe Solutions cancels, an alternative date or refund for the unperformed portion will be offered.',
+      'Any eligible remaining advance payment will be refunded after applicable agreed costs.',
+      'No blanket forfeiture of advance payments will apply.',
+    ],
+  },
+  {
+    number: '05',
+    title: 'Shoot Duration and Locations',
+    body: 'A standard proposed shooting day covers up to eight hours, including setup, breaks and pack-down, at one agreed location. Additional shooting hours start from LKR 3,000 per hour, subject to agreement. Additional locations, travel, accommodation and specialist equipment may incur separate charges.',
+  },
+  {
+    number: '06',
+    title: 'Client Responsibilities',
+    body: 'The client must provide accurate business and brand information, access to agreed filming locations, required permissions, appropriate participant consent, necessary third-party asset licences, timely feedback and an authorised representative for approvals.',
+  },
+  {
+    number: '07',
+    title: 'Editing and Revisions',
+    body: "Edited video packages include two consolidated revision rounds within the approved project brief, unless otherwise stated in the quotation. Corrections to GenVibe's own errors are free. New concepts, additional footage, reshoots caused by changed requirements and out-of-scope revisions may incur additional charges.",
+  },
+  {
+    number: '08',
+    title: 'Delivery Timelines',
+    table: {
+      headers: ['Deliverable', 'Estimated Timeline'],
+      rows: VIDEO_DELIVERY_TIMELINES,
+      note: 'Timelines begin after receiving the required footage, assets and approvals. Delays caused by client feedback, third-party suppliers or unforeseen circumstances may affect delivery.',
+    },
+  },
+  {
+    number: '09',
+    title: 'Copyright, Ownership and Usage Rights',
+    body: 'Ownership and usage rights must be defined in the signed quotation or service agreement. Agreed client rights normally take effect following full payment, according to the contract. Raw footage is provided when included in the package. Editable project files, templates and reusable production assets are excluded unless agreed. Third-party music, stock footage, fonts and other licensed materials remain subject to their licence conditions. Portfolio use requires prior client permission. Applicable moral rights must be respected.',
+  },
+  {
+    number: '10',
+    title: 'Personal Data and Participant Consent',
+    body: 'Both parties must agree on their responsibilities for collecting, processing, storing and sharing personal information and recorded footage. Appropriate consent or lawful authority must be obtained for identifiable participants. Parent or guardian permission must be arranged for minors. Reasonable security measures must be used when storing and transferring footage. Applicable Sri Lankan data protection laws must be followed.',
+  },
+  {
+    number: '11',
+    title: 'File Storage and Retention',
+    table: {
+      headers: ['File Type', 'Proposed Retention'],
+      rows: VIDEO_STORAGE_RETENTION,
+      note: 'Clients must download and back up delivered files promptly. Long-term storage requires a separate agreement. Retention remains subject to applicable legal and privacy obligations.',
+    },
+  },
+  {
+    number: '12',
+    title: 'Location, Travel and Drone Permissions',
+    body: 'Filming permissions for private, restricted or regulated premises must be arranged by the responsible party under the quotation. Additional travel, accommodation and location rental may be charged separately. Drone filming requires applicable CAASL permissions, operator qualifications and other necessary approvals. Drone services cannot be guaranteed without the required permissions.',
+  },
+  {
+    number: '13',
+    title: 'Safety, Weather and Unforeseen Circumstances',
+    body: 'GenVibe Solutions may pause or refuse unsafe or unlawful production activities. Weather, equipment failure, location restrictions and events outside reasonable control may require rescheduling. Both parties will agree on reasonable alternative arrangements and fair treatment of costs and refunds for services not performed.',
+  },
+  {
+    number: '14',
+    title: 'Content Restrictions and Advertising Compliance',
+    body: 'GenVibe Solutions may decline unlawful, misleading, discriminatory or copyright-infringing content. Clients are responsible for substantiating advertising claims and obtaining permission for supplied assets. Published content must comply with applicable Sri Lankan laws and platform policies.',
+  },
+  {
+    number: '15',
+    title: 'Service Quality and Liability',
+    body: 'GenVibe Solutions will exercise reasonable professional skill and care and correct deliverable defects within the agreed scope where appropriate. Any contractual limitation of liability must be lawful and expressly agreed. Mandatory consumer protections and liability that cannot legally be excluded remain unaffected.',
+  },
+  {
+    number: '16',
+    title: 'Marketing Performance and Results',
+    body: 'Video production and digital marketing services do not guarantee views, engagement, followers, leads, sales or viral reach. Performance depends on audience behaviour, content quality, platform algorithms, competition, advertising budgets and market conditions. Advertising budgets are separate unless expressly included in the quotation.',
+  },
+  {
+    number: '17',
+    title: 'Governing Law and Dispute Resolution',
+    body: 'These terms are governed by Sri Lankan law. Both parties should first attempt to resolve disputes through good-faith discussion and, where suitable, mediation before pursuing appropriate legal remedies. Electronic acceptance must comply with applicable Sri Lankan legislation.',
+  },
+  {
+    number: '18',
+    title: 'Agreement and Acceptance',
+    body: 'The client confirms that they have reviewed and understood the applicable Terms & Conditions. Approval of the quotation or service agreement confirms acceptance of the agreed scope, deliverables, fees and applicable terms. Amendments must be agreed upon in writing. Specific signed project terms will govern conflicting general terms, subject to applicable law.',
+  },
+];
+
+export const VIDEO_LEGAL_NOTICE =
+  'These are proposed commercial terms for GenVibe Solutions and should be reviewed by a qualified Sri Lankan lawyer before publication or use as binding contractual terms.';
+
 export const PACKAGE_RECOMMENDATIONS: PackageRecommendationProfile[] = [
   {
     id: 'rec-presence',
@@ -684,7 +947,7 @@ export const PACKAGE_RECOMMENDATIONS: PackageRecommendationProfile[] = [
     priceLkr: 'LKR 45,000 / month',
     videoShootNote: VIDEO_SHOOT_NOTE,
     salesPositioning: 'An accessible starting option for small businesses.',
-    pageNumber: 3,
+    pageNumber: 4,
   },
   {
     id: 'rec-essentials',
@@ -696,7 +959,7 @@ export const PACKAGE_RECOMMENDATIONS: PackageRecommendationProfile[] = [
     priceLkr: 'LKR 75,000 / month',
     videoShootNote: VIDEO_SHOOT_NOTE,
     salesPositioning: 'Suitable for businesses developing their online presence.',
-    pageNumber: 4,
+    pageNumber: 5,
   },
   {
     id: 'rec-performance',
@@ -708,7 +971,7 @@ export const PACKAGE_RECOMMENDATIONS: PackageRecommendationProfile[] = [
     priceLkr: 'LKR 125,000 / month',
     videoShootNote: VIDEO_SHOOT_NOTE,
     salesPositioning: "GenVibe's recommended core package for coordinated marketing.",
-    pageNumber: 5,
+    pageNumber: 6,
   },
   {
     id: 'rec-business',
@@ -720,7 +983,7 @@ export const PACKAGE_RECOMMENDATIONS: PackageRecommendationProfile[] = [
     priceLkr: 'LKR 185,000 / month',
     videoShootNote: VIDEO_SHOOT_NOTE,
     salesPositioning: 'For businesses requiring stronger multi-channel marketing and lead generation.',
-    pageNumber: 6,
+    pageNumber: 7,
   },
   {
     id: 'rec-premium',
@@ -732,7 +995,7 @@ export const PACKAGE_RECOMMENDATIONS: PackageRecommendationProfile[] = [
     priceLkr: 'LKR 275,000 / month',
     videoShootNote: VIDEO_SHOOT_NOTE,
     salesPositioning: 'For businesses requiring comprehensive outsourced marketing support.',
-    pageNumber: 7,
+    pageNumber: 8,
   },
   {
     id: 'rec-enterprise',
@@ -744,7 +1007,7 @@ export const PACKAGE_RECOMMENDATIONS: PackageRecommendationProfile[] = [
     priceLkr: 'From LKR 400,000 / month',
     videoShootNote: VIDEO_SHOOT_NOTE,
     salesPositioning: 'For larger organizations with specific marketing requirements.',
-    pageNumber: 8,
+    pageNumber: 9,
   },
 ];
 
@@ -762,26 +1025,32 @@ export interface CataloguePageMeta {
 export const CATALOGUE_PAGES: CataloguePageMeta[] = [
   { pageNumber: 1, index: 0, id: 'cover', title: 'Front Cover', section: 'Cover', tocGroup: 'Cover', accentStyle: 'cover', isHard: true },
   { pageNumber: 2, index: 1, id: 'introduction', title: 'About GenVibe Digital Marketing', section: 'Introduction', tocGroup: 'Introduction', accentStyle: 'editorial' },
-  { pageNumber: 3, index: 2, id: 'pkg-01', title: '01 · Digital Presence', section: 'Monthly Packages', tocGroup: 'Individual packages', accentStyle: 'package' },
-  { pageNumber: 4, index: 3, id: 'pkg-02', title: '02 · Growth Essentials', section: 'Monthly Packages', tocGroup: 'Individual packages', accentStyle: 'package' },
-  { pageNumber: 5, index: 4, id: 'pkg-03', title: '03 · Performance Growth', section: 'Monthly Packages', tocGroup: 'Individual packages', accentStyle: 'featured' },
-  { pageNumber: 6, index: 5, id: 'pkg-04', title: '04 · Business Growth', section: 'Monthly Packages', tocGroup: 'Individual packages', accentStyle: 'package' },
-  { pageNumber: 7, index: 6, id: 'pkg-05', title: '05 · Premium Growth Partner', section: 'Monthly Packages', tocGroup: 'Individual packages', accentStyle: 'package' },
-  { pageNumber: 8, index: 7, id: 'pkg-06', title: '06 · Enterprise / Custom Growth', section: 'Monthly Packages', tocGroup: 'Individual packages', accentStyle: 'package' },
-  { pageNumber: 9, index: 8, id: 'comparison', title: 'Find the Right Package', section: 'Package Comparison', tocGroup: 'Package comparison', accentStyle: 'matrix' },
-  { pageNumber: 10, index: 9, id: 'international', title: 'International Markets', section: 'Global Pricing', tocGroup: 'International pricing', accentStyle: 'matrix' },
-  { pageNumber: 11, index: 10, id: 'srv-social', title: 'Social Media & Content', section: 'Individual Services', tocGroup: 'Social Media & Content', accentStyle: 'service' },
-  { pageNumber: 12, index: 11, id: 'srv-seo-1', title: 'SEO & Online Visibility (I)', section: 'Individual Services', tocGroup: 'SEO & Online Visibility', accentStyle: 'service' },
-  { pageNumber: 13, index: 12, id: 'srv-seo-2', title: 'SEO & Online Visibility (II)', section: 'Individual Services', tocGroup: 'SEO & Online Visibility', accentStyle: 'service' },
-  { pageNumber: 14, index: 13, id: 'srv-ads', title: 'Advertising & Lead Generation', section: 'Individual Services', tocGroup: 'Advertising & Lead Generation', accentStyle: 'service' },
-  { pageNumber: 15, index: 14, id: 'srv-brand', title: 'Branding & Creative', section: 'Individual Services', tocGroup: 'Branding & Creative', accentStyle: 'service' },
-  { pageNumber: 16, index: 15, id: 'srv-analytics', title: 'Analytics & Reporting', section: 'Individual Services', tocGroup: 'Analytics & Reporting', accentStyle: 'service' },
-  { pageNumber: 17, index: 16, id: 'addons-1', title: 'Optional Add-Ons (I)', section: 'Supplementary', tocGroup: 'Add-ons', accentStyle: 'service' },
-  { pageNumber: 18, index: 17, id: 'addons-2', title: 'Optional Add-Ons (II)', section: 'Supplementary', tocGroup: 'Add-ons', accentStyle: 'service' },
-  { pageNumber: 19, index: 18, id: 'terms-1', title: 'Working With GenVibe (I)', section: 'Commercial Terms', tocGroup: 'Commercial Terms', accentStyle: 'terms' },
-  { pageNumber: 20, index: 19, id: 'terms-2', title: 'Working With GenVibe (II)', section: 'Commercial Terms', tocGroup: 'Commercial Terms', accentStyle: 'terms' },
-  { pageNumber: 21, index: 20, id: 'recommendation', title: 'Which Package Is Right For You?', section: 'Advisory Guide', tocGroup: 'Package Recommendations', accentStyle: 'editorial' },
-  { pageNumber: 22, index: 21, id: 'back-cover', title: 'Contact & Back Cover', section: 'Contact', tocGroup: 'Contact', accentStyle: 'back', isHard: true },
+  { pageNumber: 3, index: 2, id: 'pkg-starter', title: 'Social Starter', section: 'Monthly Packages', tocGroup: 'Individual packages', accentStyle: 'package' },
+  { pageNumber: 4, index: 3, id: 'pkg-01', title: '01 · Digital Presence', section: 'Monthly Packages', tocGroup: 'Individual packages', accentStyle: 'package' },
+  { pageNumber: 5, index: 4, id: 'pkg-02', title: '02 · Growth Essentials', section: 'Monthly Packages', tocGroup: 'Individual packages', accentStyle: 'package' },
+  { pageNumber: 6, index: 5, id: 'pkg-03', title: '03 · Performance Growth', section: 'Monthly Packages', tocGroup: 'Individual packages', accentStyle: 'featured' },
+  { pageNumber: 7, index: 6, id: 'pkg-04', title: '04 · Business Growth', section: 'Monthly Packages', tocGroup: 'Individual packages', accentStyle: 'package' },
+  { pageNumber: 8, index: 7, id: 'pkg-05', title: '05 · Premium Growth Partner', section: 'Monthly Packages', tocGroup: 'Individual packages', accentStyle: 'package' },
+  { pageNumber: 9, index: 8, id: 'pkg-06', title: '06 · Enterprise / Custom Growth', section: 'Monthly Packages', tocGroup: 'Individual packages', accentStyle: 'package' },
+  { pageNumber: 10, index: 9, id: 'comparison', title: 'Find the Right Package', section: 'Package Comparison', tocGroup: 'Package comparison', accentStyle: 'matrix' },
+  { pageNumber: 11, index: 10, id: 'international', title: 'International Markets', section: 'Global Pricing', tocGroup: 'International pricing', accentStyle: 'matrix' },
+  { pageNumber: 12, index: 11, id: 'srv-social', title: 'Social Media & Content', section: 'Individual Services', tocGroup: 'Social Media & Content', accentStyle: 'service' },
+  { pageNumber: 13, index: 12, id: 'srv-seo-1', title: 'SEO & Online Visibility (I)', section: 'Individual Services', tocGroup: 'SEO & Online Visibility', accentStyle: 'service' },
+  { pageNumber: 14, index: 13, id: 'srv-seo-2', title: 'SEO & Online Visibility (II)', section: 'Individual Services', tocGroup: 'SEO & Online Visibility', accentStyle: 'service' },
+  { pageNumber: 15, index: 14, id: 'srv-ads', title: 'Advertising & Lead Generation', section: 'Individual Services', tocGroup: 'Advertising & Lead Generation', accentStyle: 'service' },
+  { pageNumber: 16, index: 15, id: 'srv-brand', title: 'Branding & Creative', section: 'Individual Services', tocGroup: 'Branding & Creative', accentStyle: 'service' },
+  { pageNumber: 17, index: 16, id: 'srv-analytics', title: 'Analytics & Reporting', section: 'Individual Services', tocGroup: 'Analytics & Reporting', accentStyle: 'service' },
+  { pageNumber: 18, index: 17, id: 'addons-1', title: 'Optional Add-Ons (I)', section: 'Supplementary', tocGroup: 'Add-ons', accentStyle: 'service' },
+  { pageNumber: 19, index: 18, id: 'addons-2', title: 'Optional Add-Ons (II)', section: 'Supplementary', tocGroup: 'Add-ons', accentStyle: 'service' },
+  { pageNumber: 20, index: 19, id: 'video-packages', title: 'Video Production Packages & Policy', section: 'Video Production', tocGroup: 'Video Production', accentStyle: 'service' },
+  { pageNumber: 21, index: 20, id: 'video-addons', title: 'Additional Video Production Services', section: 'Video Production', tocGroup: 'Video Production', accentStyle: 'service' },
+  { pageNumber: 22, index: 21, id: 'terms-1', title: 'Working With GenVibe (I)', section: 'Commercial Terms', tocGroup: 'Commercial Terms', accentStyle: 'terms' },
+  { pageNumber: 23, index: 22, id: 'terms-2', title: 'Working With GenVibe (II)', section: 'Commercial Terms', tocGroup: 'Commercial Terms', accentStyle: 'terms' },
+  { pageNumber: 24, index: 23, id: 'video-terms-1', title: 'Video Production Terms (01–06)', section: 'Video Terms', tocGroup: 'Video Terms', accentStyle: 'terms' },
+  { pageNumber: 25, index: 24, id: 'video-terms-2', title: 'Video Production Terms (07–12)', section: 'Video Terms', tocGroup: 'Video Terms', accentStyle: 'terms' },
+  { pageNumber: 26, index: 25, id: 'video-terms-3', title: 'Video Production Terms (13–18)', section: 'Video Terms', tocGroup: 'Video Terms', accentStyle: 'terms' },
+  { pageNumber: 27, index: 26, id: 'recommendation', title: 'Which Package Is Right For You?', section: 'Advisory Guide', tocGroup: 'Package Recommendations', accentStyle: 'editorial' },
+  { pageNumber: 28, index: 27, id: 'back-cover', title: 'Contact & Back Cover', section: 'Contact', tocGroup: 'Contact', accentStyle: 'back', isHard: true },
 ];
 
 export interface TocShortcut {
@@ -793,21 +1062,24 @@ export interface TocShortcut {
 export const TOC_SHORTCUTS: TocShortcut[] = [
   { label: 'Cover', pageIndex: 0, pageLabel: 'P. 01' },
   { label: 'Introduction', pageIndex: 1, pageLabel: 'P. 02' },
-  { label: 'Package 01 · Digital Presence', pageIndex: 2, pageLabel: 'P. 03' },
-  { label: 'Package 02 · Growth Essentials', pageIndex: 3, pageLabel: 'P. 04' },
-  { label: 'Package 03 · Performance Growth', pageIndex: 4, pageLabel: 'P. 05' },
-  { label: 'Package 04 · Business Growth', pageIndex: 5, pageLabel: 'P. 06' },
-  { label: 'Package 05 · Premium Growth Partner', pageIndex: 6, pageLabel: 'P. 07' },
-  { label: 'Package 06 · Enterprise / Custom', pageIndex: 7, pageLabel: 'P. 08' },
-  { label: 'Package Comparison', pageIndex: 8, pageLabel: 'P. 09' },
-  { label: 'International Pricing', pageIndex: 9, pageLabel: 'P. 10' },
-  { label: 'Social Media & Content', pageIndex: 10, pageLabel: 'P. 11' },
-  { label: 'SEO & Online Visibility', pageIndex: 11, pageLabel: 'P. 12–13' },
-  { label: 'Advertising & Lead Generation', pageIndex: 13, pageLabel: 'P. 14' },
-  { label: 'Branding & Creative', pageIndex: 14, pageLabel: 'P. 15' },
-  { label: 'Analytics & Reporting', pageIndex: 15, pageLabel: 'P. 16' },
-  { label: 'Add-ons', pageIndex: 16, pageLabel: 'P. 17–18' },
-  { label: 'Commercial Terms', pageIndex: 18, pageLabel: 'P. 19–20' },
-  { label: 'Package Recommendations', pageIndex: 20, pageLabel: 'P. 21' },
-  { label: 'Contact', pageIndex: 21, pageLabel: 'P. 22' },
+  { label: 'Social Starter', pageIndex: 2, pageLabel: 'P. 03' },
+  { label: 'Package 01 · Digital Presence', pageIndex: 3, pageLabel: 'P. 04' },
+  { label: 'Package 02 · Growth Essentials', pageIndex: 4, pageLabel: 'P. 05' },
+  { label: 'Package 03 · Performance Growth', pageIndex: 5, pageLabel: 'P. 06' },
+  { label: 'Package 04 · Business Growth', pageIndex: 6, pageLabel: 'P. 07' },
+  { label: 'Package 05 · Premium Growth Partner', pageIndex: 7, pageLabel: 'P. 08' },
+  { label: 'Package 06 · Enterprise / Custom', pageIndex: 8, pageLabel: 'P. 09' },
+  { label: 'Package Comparison', pageIndex: 9, pageLabel: 'P. 10' },
+  { label: 'International Pricing', pageIndex: 10, pageLabel: 'P. 11' },
+  { label: 'Social Media & Content', pageIndex: 11, pageLabel: 'P. 12' },
+  { label: 'SEO & Online Visibility', pageIndex: 12, pageLabel: 'P. 13–14' },
+  { label: 'Advertising & Lead Generation', pageIndex: 14, pageLabel: 'P. 15' },
+  { label: 'Branding & Creative', pageIndex: 15, pageLabel: 'P. 16' },
+  { label: 'Analytics & Reporting', pageIndex: 16, pageLabel: 'P. 17' },
+  { label: 'Add-ons', pageIndex: 17, pageLabel: 'P. 18–19' },
+  { label: 'Video Production', pageIndex: 19, pageLabel: 'P. 20–21' },
+  { label: 'Commercial Terms', pageIndex: 21, pageLabel: 'P. 22–23' },
+  { label: 'Video Production Terms', pageIndex: 23, pageLabel: 'P. 24–26' },
+  { label: 'Package Recommendations', pageIndex: 26, pageLabel: 'P. 27' },
+  { label: 'Contact', pageIndex: 27, pageLabel: 'P. 28' },
 ];
