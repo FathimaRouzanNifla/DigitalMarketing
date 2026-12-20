@@ -259,8 +259,8 @@ export default function App() {
 
         {/* Central catalogue reading stage */}
         <main className="order-2 lg:order-none flex-1 min-h-0 flex flex-col"
-          onTouchStart={mobile ? handleTouchStart : undefined}
-          onTouchEnd={mobile ? handleTouchEnd : undefined}
+          onTouchStart={mobileReader ? handleTouchStart : undefined}
+          onTouchEnd={mobileReader ? handleTouchEnd : undefined}
           onTouchCancel={() => { touchStart.current = null; }}>
           <h1 className="sr-only">
             Digital Marketing Packages &amp; Pricing Sri Lanka | GenVibe Solutions Catalogue
