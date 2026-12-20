@@ -36,11 +36,14 @@ import { TocDrawer } from './components/viewer/TocDrawer';
 
 export default function App() {
   const mobile = useMobileReader();
+  const [readMode, setReadMode] = useState(false);
+  const [turnDirection, setTurnDirection] = useState<'forward' | 'backward'>('forward');
+  const mobileReader = mobile && readMode;
   const { printing, print } = usePrintDeck();
   const viewerShellRef = useRef<HTMLDivElement | null>(null);
 
   const [currentPage, setCurrentPage] = useState<number>(0);
-  const readerRef = useReaderTables(currentPage, mobile);
+  const readerRef = useReaderTables(currentPage, mobileReader);
   const [zoom, setZoom] = useState<number>(1);
   const [isThumbnailsOpen, setIsThumbnailsOpen] = useState<boolean>(false);
   const [isTocOpen, setIsTocOpen] = useState<boolean>(false);
@@ -93,18 +96,21 @@ export default function App() {
 
   // Direct state updates handle fast repeated clicks without waiting for animation.
   const handleGoToPage = useCallback((pageIndex: number) => {
+    setTurnDirection(pageIndex >= currentPage ? 'forward' : 'backward');
     setCurrentPage(clampPageIndex(pageIndex));
-  }, []);
+  }, [currentPage]);
   const handlePrev = useCallback(() => {
+    setTurnDirection('backward');
     setCurrentPage(page => stepPageIndex(page, -1, CATALOGUE_PAGES.length, singlePage));
   }, [singlePage]);
   const handleNext = useCallback(() => {
+    setTurnDirection('forward');
     setCurrentPage(page => stepPageIndex(page, 1, CATALOGUE_PAGES.length, singlePage));
   }, [singlePage]);
 
   // Support natural touch swipes without hijacking vertical scroll or wide tables.
   const touchStart = useRef<{ x: number; y: number } | null>(null);
-  const handleTouchStart = useCallback((event: React.TouchEvent<HTMLDivElement>) => {
+  const handleTouchStart = useCallback((event: React.TouchEvent<HTMLElement>) => {
     touchStart.current = null;
     if (event.touches.length !== 1 ||
         (event.target instanceof Element && event.target.closest('a, button, input, select, textarea, [data-horizontal-scroll], table'))) return;
@@ -112,7 +118,7 @@ export default function App() {
     touchStart.current = { x: touch.clientX, y: touch.clientY };
   }, []);
 
-  const handleTouchEnd = useCallback((event: React.TouchEvent<HTMLDivElement>) => {
+  const handleTouchEnd = useCallback((event: React.TouchEvent<HTMLElement>) => {
     const start = touchStart.current;
     touchStart.current = null;
     if (!start || event.changedTouches.length !== 1) return;
@@ -252,20 +258,23 @@ export default function App() {
         </header>
 
         {/* Central catalogue reading stage */}
-        <main className="order-2 lg:order-none flex-1 min-h-0 flex flex-col">
+        <main className="order-2 lg:order-none flex-1 min-h-0 flex flex-col"
+          onTouchStart={mobile ? handleTouchStart : undefined}
+          onTouchEnd={mobile ? handleTouchEnd : undefined}
+          onTouchCancel={() => { touchStart.current = null; }}>
           <h1 className="sr-only">
             Digital Marketing Packages &amp; Pricing Sri Lanka | GenVibe Solutions Catalogue
           </h1>
-          {mobile ? (
-            <div key={currentPage} ref={readerRef} className="mobile-reader" aria-label={activeMeta.title} data-page-number={currentPage + 1}
-              onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} onTouchCancel={() => { touchStart.current = null; }}>
+          {mobileReader ? (
+            <div key={currentPage} ref={readerRef} className="mobile-reader" aria-label={activeMeta.title} data-page-number={currentPage + 1}>
               {renderCataloguePageByIndex(currentPage, { selectedRecId, onSelectRec: setSelectedRecId, onNavigatePage: handleGoToPage })}
             </div>
           ) : (
           <FlipBookViewer
             pageWidth={dimensions.pageWidth}
             pageHeight={dimensions.pageHeight}
-            isPortrait={dimensions.isPortrait}
+            isPortrait={singlePage}
+            turnDirection={turnDirection}
             zoom={zoom}
             currentPage={currentPage}
             onPrevious={handlePrev}
@@ -286,7 +295,7 @@ export default function App() {
               onClick={() => handleGoToPage(0)}
               disabled={currentPage === 0}
               aria-label="Return to Cover"
-              className={`h-8 px-2 sm:px-2.5 inline-flex items-center gap-1.5 text-[11px] font-semibold border transition-colors whitespace-nowrap cursor-pointer ${
+              className={`hidden lg:inline-flex h-8 px-2 sm:px-2.5 items-center gap-1.5 text-[11px] font-semibold border transition-colors whitespace-nowrap cursor-pointer ${
                 currentPage === 0
                   ? 'border-[#092653]/8 text-[#092653]/35 cursor-not-allowed'
                   : 'border-[#092653]/15 text-[#092653] hover:bg-[#092653] hover:text-white'
@@ -294,6 +303,11 @@ export default function App() {
             >
               <Home className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Cover</span>
+            </button>
+            <button type="button" onClick={() => setReadMode(value => !value)}
+              aria-label={readMode ? 'Switch to book view' : 'Switch to reading view'}
+              className="lg:hidden h-11 px-2 flex items-center gap-1 border border-[#092653]/15 text-[11px] font-semibold text-[#092653]">
+              <BookOpen className="w-3.5 h-3.5" /> {readMode ? 'Book' : 'Read'}
             </button>
           </div>
 

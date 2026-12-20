@@ -240,3 +240,26 @@
 .mobile-reader article div[data-horizontal-scroll]:focus-visible { outline: 2px solid #1465c0; outline-offset: 2px; }
 .mobile-reader article .mobile-cover-mark { display: none; }
 .mobile-reader article > header > div { flex-wrap: wrap; }
+
+/* A short, compositor-friendly book turn on the incoming leaf only.
+   Navigation never waits for the animation and reduced-motion users skip it. */
+@keyframes gv-leaf-forward {
+  from { transform: perspective(1400px) rotateY(-26deg); opacity: 0.92; }
+  to { transform: perspective(1400px) rotateY(0); opacity: 1; }
+}
+@keyframes gv-leaf-backward {
+  from { transform: perspective(1400px) rotateY(26deg); opacity: 0.92; }
+  to { transform: perspective(1400px) rotateY(0); opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gv-turn-forward > .gv-reader-left,
+  .gv-turn-forward > .gv-reader-cover {
+    transform-origin: right center;
+    animation: gv-leaf-forward 240ms ease-out;
+  }
+  .gv-turn-backward > .gv-reader-right,
+  .gv-turn-backward > .gv-reader-cover {
+    transform-origin: left center;
+    animation: gv-leaf-backward 240ms ease-out;
+  }
+}
