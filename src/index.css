@@ -52,7 +52,7 @@
 }
 
 /* Subtle gutter shadow for left vs right pages in 2-page spread */
-.stf__item.--left .gv-page-inner::after {
+.gv-reader-left .gv-page-inner::after {
   content: "";
   position: absolute;
   top: 0;
@@ -69,7 +69,7 @@
   z-index: 30;
 }
 
-.stf__item.--right .gv-page-inner::after {
+.gv-reader-right .gv-page-inner::after {
   content: "";
   position: absolute;
   top: 0;
@@ -86,23 +86,9 @@
   z-index: 30;
 }
 
-.stf__wrapper.--portrait .stf__item .gv-page-inner::after {
-  display: none;
-}
-
-/* StPageFlip parent polish */
-.stf__parent {
-  margin: 0 auto;
-  height: 100%;
-}
-
-.stf__wrapper {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  box-sizing: border-box;
-  filter: drop-shadow(0 24px 38px rgba(9, 38, 83, 0.16))
-    drop-shadow(0 8px 14px rgba(9, 38, 83, 0.08));
+/* A regular box shadow avoids recompositing the entire publication on each turn. */
+.gv-book-stack-shadow {
+  box-shadow: 0 18px 36px rgba(9, 38, 83, 0.16), 0 4px 10px rgba(9, 38, 83, 0.10);
 }
 
 /* Custom thin scrollbar for zoom/drawers */

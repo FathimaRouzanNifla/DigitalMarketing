@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useMobileReader } from './utils/useMobileReader';
 import { usePrintDeck } from './utils/usePrintDeck';
 import { useReaderTables } from './utils/useReaderTables';
@@ -21,6 +21,8 @@ import {
   clampZoom,
   getBookDimensions,
   getSpreadLabel,
+  clampPageIndex,
+  stepPageIndex,
   MAX_ZOOM,
   MIN_ZOOM,
   ZOOM_STEP,
@@ -28,17 +30,14 @@ import {
 import { GenVibeLogo } from './components/catalogue/GenVibeBrand';
 import { renderCataloguePageByIndex } from './components/catalogue/CataloguePagesRegistry';
 import { ScaledA4Page } from './components/catalogue/PageShell';
-import type { FlipBookHandle } from './components/viewer/FlipBookViewer';
+import { FlipBookViewer } from './components/viewer/FlipBookViewer';
 import { ThumbnailsDrawer } from './components/viewer/ThumbnailsDrawer';
 import { TocDrawer } from './components/viewer/TocDrawer';
-
-const FlipBookViewer = lazy(() => import('./components/viewer/FlipBookViewer').then(module => ({ default: module.FlipBookViewer })));
 
 export default function App() {
   const mobile = useMobileReader();
   const { printing, print } = usePrintDeck();
   const viewerShellRef = useRef<HTMLDivElement | null>(null);
-  const bookRef = useRef<FlipBookHandle | null>(null);
 
   const [currentPage, setCurrentPage] = useState<number>(0);
   const readerRef = useReaderTables(currentPage, mobile);
@@ -90,20 +89,40 @@ export default function App() {
     return () => document.removeEventListener('fullscreenchange', onFullscreenChange);
   }, []);
 
-  // One page at a time in reading mode; retain flipbook navigation on desktop.
+  const singlePage = mobile || dimensions.isPortrait;
+
+  // Direct state updates handle fast repeated clicks without waiting for animation.
   const handleGoToPage = useCallback((pageIndex: number) => {
-    const bounded = Math.max(0, Math.min(CATALOGUE_PAGES.length - 1, pageIndex));
-    if (mobile) setCurrentPage(bounded);
-    else bookRef.current?.flipTo(bounded);
-  }, [mobile]);
+    setCurrentPage(clampPageIndex(pageIndex));
+  }, []);
   const handlePrev = useCallback(() => {
-    if (mobile) setCurrentPage(page => Math.max(0, page - 1));
-    else bookRef.current?.flipPrev();
-  }, [mobile]);
+    setCurrentPage(page => stepPageIndex(page, -1, CATALOGUE_PAGES.length, singlePage));
+  }, [singlePage]);
   const handleNext = useCallback(() => {
-    if (mobile) setCurrentPage(page => Math.min(CATALOGUE_PAGES.length - 1, page + 1));
-    else bookRef.current?.flipNext();
-  }, [mobile]);
+    setCurrentPage(page => stepPageIndex(page, 1, CATALOGUE_PAGES.length, singlePage));
+  }, [singlePage]);
+
+  // Support natural touch swipes without hijacking vertical scroll or wide tables.
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const handleTouchStart = useCallback((event: React.TouchEvent<HTMLDivElement>) => {
+    touchStart.current = null;
+    if (event.touches.length !== 1 ||
+        (event.target instanceof Element && event.target.closest('a, button, input, select, textarea, [data-horizontal-scroll], table'))) return;
+    const touch = event.touches[0];
+    touchStart.current = { x: touch.clientX, y: touch.clientY };
+  }, []);
+
+  const handleTouchEnd = useCallback((event: React.TouchEvent<HTMLDivElement>) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || event.changedTouches.length !== 1) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) < 65 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0) handleNext();
+    else handlePrev();
+  }, [handleNext, handlePrev]);
 
   // Keyboard navigation (arrows, Home, End, Escape)
   useEffect(() => {
@@ -154,7 +173,7 @@ export default function App() {
   const spreadLabel = getSpreadLabel(
     currentPage,
     CATALOGUE_PAGES.length,
-    mobile || dimensions.isPortrait,
+    singlePage,
   );
   const activeMeta = CATALOGUE_PAGES[currentPage] ?? CATALOGUE_PAGES[0];
 
@@ -166,7 +185,7 @@ export default function App() {
         className="no-print h-dvh w-screen overflow-hidden flex flex-col bg-[#E8EDE6] text-[#092653]"
       >
         {/* Quiet Top Utility Bar */}
-        <header className="h-12 px-2 md:px-6 bg-white/90 backdrop-blur-sm border-b border-[#092653]/10 flex items-center justify-between gap-1 md:gap-4 shrink-0 z-30">
+        <header className="h-12 px-2 md:px-6 bg-white/90 border-b border-[#092653]/10 flex items-center justify-between gap-1 md:gap-4 shrink-0 z-30">
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
@@ -232,32 +251,34 @@ export default function App() {
           </div>
         </header>
 
-        {/* Central 3D Flipbook Publication Stage */}
+        {/* Central catalogue reading stage */}
         <main className="flex-1 min-h-0 flex flex-col">
           <h1 className="sr-only">
             Digital Marketing Packages &amp; Pricing Sri Lanka | GenVibe Solutions Catalogue
           </h1>
           {mobile ? (
-            <div key={currentPage} ref={readerRef} className="mobile-reader" aria-label={activeMeta.title}>
+            <div key={currentPage} ref={readerRef} className="mobile-reader" aria-label={activeMeta.title} data-page-number={currentPage + 1}
+              onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} onTouchCancel={() => { touchStart.current = null; }}>
               {renderCataloguePageByIndex(currentPage, { selectedRecId, onSelectRec: setSelectedRecId, onNavigatePage: handleGoToPage })}
             </div>
-          ) : <Suspense fallback={<p className="p-6 text-center">Loading catalogue…</p>}>
+          ) : (
           <FlipBookViewer
             pageWidth={dimensions.pageWidth}
             pageHeight={dimensions.pageHeight}
             isPortrait={dimensions.isPortrait}
             zoom={zoom}
             currentPage={currentPage}
-            onPageChange={setCurrentPage}
+            onPrevious={handlePrev}
+            onNext={handleNext}
+            onNavigatePage={handleGoToPage}
             selectedRecId={selectedRecId}
             onSelectRec={setSelectedRecId}
-            bookRef={bookRef}
           />
-          </Suspense>}
+          )}
         </main>
 
         {/* Quiet Bottom Navigation & Zoom Bar */}
-        <footer className="h-12 px-2.5 sm:px-4 md:px-6 bg-white/90 backdrop-blur-sm border-t border-[#092653]/10 flex items-center justify-between gap-1.5 sm:gap-3 shrink-0 z-30">
+        <footer className="h-12 px-2.5 sm:px-4 md:px-6 bg-white/90 border-t border-[#092653]/10 flex items-center justify-between gap-1.5 sm:gap-3 shrink-0 z-30">
           {/* Left: Quick Cover Return */}
           <div className="flex items-center gap-1.5 shrink-0">
             <button
@@ -290,11 +311,12 @@ export default function App() {
               }`}
             >
               <ChevronLeft className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">Prev</span>
+              <span>Prev</span>
             </button>
 
             <div
               className="px-1.5 sm:px-2.5 text-[10.5px] sm:text-[11.5px] font-mono-gv font-semibold text-[#092653] whitespace-nowrap flex items-center gap-1.5"
+              data-testid="page-indicator"
               aria-live="polite"
             >
               <BookOpen className="w-3.5 h-3.5 text-[#62C900] hidden sm:inline" />
@@ -315,7 +337,7 @@ export default function App() {
                   : 'border-[#092653]/15 text-[#092653] bg-white hover:bg-[#092653] hover:text-white'
               }`}
             >
-              <span className="hidden md:inline">Next</span>
+              <span>Next</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
