@@ -252,7 +252,7 @@ export default function App() {
         </header>
 
         {/* Central catalogue reading stage */}
-        <main className="flex-1 min-h-0 flex flex-col">
+        <main className="order-2 lg:order-none flex-1 min-h-0 flex flex-col">
           <h1 className="sr-only">
             Digital Marketing Packages &amp; Pricing Sri Lanka | GenVibe Solutions Catalogue
           </h1>
@@ -278,7 +278,7 @@ export default function App() {
         </main>
 
         {/* Quiet Bottom Navigation & Zoom Bar */}
-        <footer className="h-12 px-2.5 sm:px-4 md:px-6 bg-white/90 border-t border-[#092653]/10 flex items-center justify-between gap-1.5 sm:gap-3 shrink-0 z-30">
+        <footer className="order-1 lg:order-none h-12 px-2.5 sm:px-4 md:px-6 bg-white/90 border-t border-[#092653]/10 flex items-center justify-between gap-1.5 sm:gap-3 shrink-0 z-30">
           {/* Left: Quick Cover Return */}
           <div className="flex items-center gap-1.5 shrink-0">
             <button
