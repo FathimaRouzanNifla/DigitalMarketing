@@ -1,4 +1,5 @@
 import React from 'react';
+import { useBookDrag } from '../../utils/useBookDrag';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { CATALOGUE_PAGES } from '../../data/catalogue';
 import { getVisiblePageIndices, stepPageIndex } from '../../utils/catalogueNavigation';
@@ -30,6 +31,11 @@ export const FlipBookViewer = React.memo(function FlipBookViewer({
   const height = Math.round(pageHeight * zoom);
   const canGoPrev = stepPageIndex(currentPage, -1, total, isPortrait) !== currentPage;
   const canGoNext = stepPageIndex(currentPage, 1, total, isPortrait) !== currentPage;
+  const { dragDirection, dragHandlers } = useBookDrag({ canGoNext, canGoPrev, onNext, onPrevious });
+  const previewPages = dragDirection
+    ? getVisiblePageIndices(stepPageIndex(currentPage, dragDirection === 'forward' ? 1 : -1, total, isPortrait), total, isPortrait)
+    : [];
+  const previewPage = dragDirection === 'forward' ? previewPages.at(-1) : previewPages[0];
 
   return (
     <div className="relative flex-1 min-h-0 w-full flex items-center overflow-hidden">
@@ -38,8 +44,17 @@ export const FlipBookViewer = React.memo(function FlipBookViewer({
         <ChevronLeft className="w-5 h-5" />
       </button>
       <div className="relative flex-1 min-h-0 h-full w-full flex items-center overflow-auto gv-scroll py-2 px-3 md:px-16">
-        <div data-testid="flipbook-stage" className={`gv-book-stack-shadow gv-turn-${turnDirection} relative m-auto flex shrink-0`}
+        <div data-testid="flipbook-stage" className={`gv-book-stack-shadow gv-book-draggable gv-turn-${turnDirection} relative m-auto flex shrink-0`}
+          title="Drag a page left or right to turn it" {...dragHandlers}
           style={{ width: width * pages.length, height }}>
+          {dragDirection && previewPage !== undefined && (
+            <div className="gv-drag-underpage" inert aria-hidden="true"
+              style={{ left: dragDirection === 'forward' ? width * (pages.length - 1) : 0, width, height }}>
+              <ScaledA4Page targetWidth={width} targetHeight={height}>
+                {renderCataloguePageByIndex(previewPage, { selectedRecId, isPreview: true })}
+              </ScaledA4Page>
+            </div>
+          )}
           {pages.map((index, position) => (
             <div key={index} data-page-number={index + 1}
               className={pages.length === 1 ? 'gv-reader-cover' : position === 0 ? 'gv-reader-left' : 'gv-reader-right'}>
