@@ -1,4 +1,5 @@
 import React from 'react';
+import { useDialogFocus } from '../../utils/useDialogFocus';
 import { X } from 'lucide-react';
 import { CATALOGUE_PAGES } from '../../data/catalogue';
 import { renderCataloguePageByIndex } from '../catalogue/CataloguePagesRegistry';
@@ -19,6 +20,7 @@ export const ThumbnailsDrawer: React.FC<ThumbnailsDrawerProps> = ({
   onSelectPage,
   onClose,
 }) => {
+  const dialogRef = useDialogFocus(isOpen);
   if (!isOpen) return null;
 
   const isPageActive = (idx: number) => {
@@ -33,6 +35,8 @@ export const ThumbnailsDrawer: React.FC<ThumbnailsDrawerProps> = ({
   return (
     <div
       className="fixed inset-0 z-50 flex justify-end bg-[#092653]/35 backdrop-blur-[2px] no-print"
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label="Page thumbnails navigation"
