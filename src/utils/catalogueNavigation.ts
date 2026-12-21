@@ -52,8 +52,8 @@ export function getBookDimensions(
 ): { pageWidth: number; pageHeight: number; isPortrait: boolean } {
   const isPortrait = viewportWidth < 900;
   // Reserve room for quiet top/bottom bars and gentle margins
-  const availableHeight = Math.max(360, viewportHeight - 138);
-  const availableWidth = Math.max(280, viewportWidth - (isPortrait ? 32 : 128));
+  const availableHeight = Math.max(220, viewportHeight - 132);
+  const availableWidth = Math.max(260, viewportWidth - (isPortrait ? 24 : 128));
 
   // A4 aspect ratio = 210 : 297 (width / height = 0.70707)
   const A4_RATIO = 210 / 297;

@@ -22,6 +22,7 @@ interface FlipBookViewerProps {
   selectedRecId: string;
   onSelectRec: (id: string) => void;
   bookRef: React.MutableRefObject<FlipBookHandle | null>;
+  hideSideArrows?: boolean;
 }
 
 export const FlipBookViewer: React.FC<FlipBookViewerProps> = ({
@@ -34,6 +35,7 @@ export const FlipBookViewer: React.FC<FlipBookViewerProps> = ({
   selectedRecId,
   onSelectRec,
   bookRef,
+  hideSideArrows = false,
 }) => {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const pageFlipInstanceRef = useRef<PageFlip | null>(null);
@@ -179,20 +181,22 @@ export const FlipBookViewer: React.FC<FlipBookViewerProps> = ({
 
   return (
     <div className="relative flex-1 min-h-0 w-full flex items-center overflow-hidden">
-      {/* Left Page Turn Button — pinned middle-left on mobile & desktop */}
-      <button
-        type="button"
-        onClick={() => bookRef.current?.flipPrev()}
-        disabled={!canGoPrev}
-        aria-label="Previous page"
-        className={`inline-flex items-center justify-center border transition-all z-30 shrink-0 cursor-pointer absolute top-1/2 -translate-y-1/2 left-0.5 w-7 h-11 backdrop-blur-sm md:left-3 md:w-11 md:h-11 ${
-          canGoPrev
-            ? 'bg-white/88 md:bg-white/95 border-[#092653]/20 text-[#092653] md:hover:bg-[#092653] md:hover:text-white active:bg-[#092653] active:text-white active:scale-95 shadow-md md:shadow-sm'
-            : 'bg-white/45 border-[#092653]/10 text-[#092653]/25 cursor-not-allowed'
-        }`}
-      >
-        <ChevronLeft className="w-4 h-4 md:w-5 md:h-5" />
-      </button>
+      {/* Left Page Turn Button — desktop middle-left */}
+      {!hideSideArrows && (
+        <button
+          type="button"
+          onClick={() => bookRef.current?.flipPrev()}
+          disabled={!canGoPrev}
+          aria-label="Previous page"
+          className={`inline-flex items-center justify-center border transition-all z-30 shrink-0 cursor-pointer absolute top-1/2 -translate-y-1/2 left-3 w-11 h-11 backdrop-blur-sm ${
+            canGoPrev
+              ? 'bg-white/95 border-[#092653]/20 text-[#092653] hover:bg-[#092653] hover:text-white active:scale-95 shadow-sm'
+              : 'bg-white/45 border-[#092653]/10 text-[#092653]/25 cursor-not-allowed'
+          }`}
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+      )}
 
       {/* Scrollable Publication Stage */}
       <div className="relative flex-1 min-h-0 h-full w-full flex items-center overflow-auto gv-scroll py-2 px-3 md:px-16">
@@ -248,20 +252,22 @@ export const FlipBookViewer: React.FC<FlipBookViewerProps> = ({
         </div>
       </div>
 
-      {/* Right Page Turn Button — pinned middle-right on mobile & desktop */}
-      <button
-        type="button"
-        onClick={() => bookRef.current?.flipNext()}
-        disabled={!canGoNext}
-        aria-label="Next page"
-        className={`inline-flex items-center justify-center border transition-all z-30 shrink-0 cursor-pointer absolute top-1/2 -translate-y-1/2 right-0.5 w-7 h-11 backdrop-blur-sm md:right-3 md:w-11 md:h-11 ${
-          canGoNext
-            ? 'bg-white/88 md:bg-white/95 border-[#092653]/20 text-[#092653] md:hover:bg-[#092653] md:hover:text-white active:bg-[#092653] active:text-white active:scale-95 shadow-md md:shadow-sm'
-            : 'bg-white/45 border-[#092653]/10 text-[#092653]/25 cursor-not-allowed'
-        }`}
-      >
-        <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
-      </button>
+      {/* Right Page Turn Button — desktop middle-right */}
+      {!hideSideArrows && (
+        <button
+          type="button"
+          onClick={() => bookRef.current?.flipNext()}
+          disabled={!canGoNext}
+          aria-label="Next page"
+          className={`inline-flex items-center justify-center border transition-all z-30 shrink-0 cursor-pointer absolute top-1/2 -translate-y-1/2 right-3 w-11 h-11 backdrop-blur-sm ${
+            canGoNext
+              ? 'bg-white/95 border-[#092653]/20 text-[#092653] hover:bg-[#092653] hover:text-white active:scale-95 shadow-sm'
+              : 'bg-white/45 border-[#092653]/10 text-[#092653]/25 cursor-not-allowed'
+          }`}
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
+      )}
 
       {/* Portals rendering all 22 live React pages into PageFlip's page elements */}
       {pageElements.map((container, idx) =>

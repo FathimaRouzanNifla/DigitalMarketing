@@ -58,8 +58,8 @@ export const ThumbnailsDrawer: React.FC<ThumbnailsDrawerProps> = ({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto gv-scroll p-5">
-          <div className="grid grid-cols-2 gap-4">
+        <div className="flex-1 overflow-y-auto gv-scroll p-3 sm:p-5">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
             {CATALOGUE_PAGES.map((meta) => {
               const active = isPageActive(meta.index);
               return (
@@ -71,16 +71,18 @@ export const ThumbnailsDrawer: React.FC<ThumbnailsDrawerProps> = ({
                     onClose();
                   }}
                   aria-label={`Go to Page ${meta.pageNumber}: ${meta.title}`}
-                  className={`group text-left bg-white p-2.5 border transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#62C900] ${
+                  className={`group text-left bg-white p-2 sm:p-2.5 border transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#62C900] min-w-0 overflow-hidden ${
                     active
                       ? 'border-[#62C900] ring-2 ring-[#62C900]/30'
                       : 'border-[#092653]/12 hover:border-[#092653]/45'
                   }`}
                 >
-                  <div className="mx-auto w-[140px] h-[198px] border border-[#092653]/10 overflow-hidden bg-white pointer-events-none">
-                    <ScaledA4Page targetWidth={140} targetHeight={198}>
-                      {renderCataloguePageByIndex(meta.index, { isPreview: true })}
-                    </ScaledA4Page>
+                  <div className="mx-auto w-[118px] h-[167px] min-[390px]:w-[140px] min-[390px]:h-[198px] border border-[#092653]/10 overflow-hidden bg-white pointer-events-none flex items-center justify-center">
+                    <div className="scale-[0.843] min-[390px]:scale-100 origin-center shrink-0">
+                      <ScaledA4Page targetWidth={140} targetHeight={198}>
+                        {renderCataloguePageByIndex(meta.index, { isPreview: true })}
+                      </ScaledA4Page>
+                    </div>
                   </div>
                   <div className="mt-2.5 flex items-baseline justify-between gap-2">
                     <span className="text-[10.5px] font-semibold text-[#092653] truncate">

@@ -47,7 +47,7 @@ export const GenVibeLogo: React.FC<GenVibeLogoProps> = ({
           <span className="font-extrabold tracking-tight text-[15px] text-[#092653]">
             Gen<span className="text-[#62C900]">Vibe</span>
           </span>
-          <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#142D4E]">
+          <span className="max-[359px]:hidden text-[10px] font-semibold tracking-[0.18em] uppercase text-[#142D4E]">
             Solutions
           </span>
         </div>
@@ -57,7 +57,7 @@ export const GenVibeLogo: React.FC<GenVibeLogoProps> = ({
 
   return (
     <div
-      className={`relative overflow-hidden select-none shrink-0 aspect-[438/426] ${className || 'w-[126px]'}`}
+      className={`relative overflow-hidden select-none shrink-0 aspect-[438/452] ${className || 'w-[126px]'}`}
     >
       <img
         src={GENVIBE_LOGO_SRC}
@@ -68,7 +68,7 @@ export const GenVibeLogo: React.FC<GenVibeLogoProps> = ({
           width: '130%',
           height: 'auto',
           left: '-15%',
-          top: '-14%',
+          top: '-12%',
         }}
       />
     </div>
