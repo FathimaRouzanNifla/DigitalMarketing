@@ -68,7 +68,7 @@ export function renderCataloguePageByIndex(
     case 8:
       return <Package06Poster onNavigatePage={options.onNavigatePage} isPreview={options.isPreview} />;
     case 9:
-      return <ComparisonPage onNavigatePage={options.onNavigatePage} isPreview={options.isPreview} />;
+      return <ComparisonPage />;
     case 10:
       return <InternationalPage />;
     case 11:

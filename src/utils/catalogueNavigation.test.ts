@@ -34,6 +34,8 @@ import {
   getBookDimensions,
   getRecommendationById,
   getSpreadLabel,
+  getVisiblePageIndices,
+  stepPageIndex,
 } from './catalogueNavigation';
 
 test('commercial catalogue data completeness matches source specification', () => {
@@ -141,4 +143,26 @@ test('clampZoom, clampPageIndex, and getRecommendationById behave deterministica
 
   assert.equal(getRecommendationById('rec-business').packageName, 'BUSINESS GROWTH');
   assert.equal(getRecommendationById('unknown').packageName, 'PERFORMANCE GROWTH');
+});
+
+test('all pages are reachable in both directions without animation queues', () => {
+  assert.deepEqual(getVisiblePageIndices(0, 28, false), [0]);
+  assert.deepEqual(getVisiblePageIndices(2, 28, false), [1, 2]);
+  assert.deepEqual(getVisiblePageIndices(27, 28, false), [27]);
+  let index = 0;
+  const forward = [index];
+  for (let i = 0; i < 28; i++) {
+    const next = stepPageIndex(index, 1, 28, false);
+    if (next === index) break;
+    index = next;
+    forward.push(index);
+  }
+  assert.deepEqual(forward, [0, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27]);
+  for (let i = forward.length - 2; i >= 0; i--) {
+    index = stepPageIndex(index, -1, 28, false);
+    assert.equal(index, forward[i]);
+  }
+  for (let i = 0; i < 27; i++) assert.equal(stepPageIndex(i, 1, 28, true), i + 1);
+  assert.equal(stepPageIndex(27, 1, 28, true), 27);
+  assert.equal(stepPageIndex(2, -1, 28, false), 0);
 });

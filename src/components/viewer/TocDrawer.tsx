@@ -1,4 +1,5 @@
 import React from 'react';
+import { useDialogFocus } from '../../utils/useDialogFocus';
 import { ArrowRight, X } from 'lucide-react';
 import { TOC_SHORTCUTS } from '../../data/catalogue';
 
@@ -15,11 +16,14 @@ export const TocDrawer: React.FC<TocDrawerProps> = ({
   onSelectPage,
   onClose,
 }) => {
+  const dialogRef = useDialogFocus(isOpen);
   if (!isOpen) return null;
 
   return (
     <div
       className="fixed inset-0 z-50 flex justify-start bg-[#092653]/35 backdrop-blur-[2px] no-print"
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label="Table of contents navigation"

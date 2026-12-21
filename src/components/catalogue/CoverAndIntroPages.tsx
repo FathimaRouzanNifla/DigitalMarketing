@@ -70,7 +70,7 @@ export const CoverPage: React.FC<CoverPageProps> = ({ onNavigatePage, isPreview 
               </p>
             </div>
 
-            <div className="w-[205px] flex items-center justify-center shrink-0">
+            <div className="mobile-cover-mark w-[205px] flex items-center justify-center shrink-0">
               <GenVibeLogo variant="mark" className="w-[178px]" />
             </div>
           </div>

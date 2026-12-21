@@ -47,7 +47,7 @@ export const GenVibeLogo: React.FC<GenVibeLogoProps> = ({
           <span className="font-extrabold tracking-tight text-[15px] text-[#092653]">
             Gen<span className="text-[#62C900]">Vibe</span>
           </span>
-          <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#142D4E]">
+          <span className="hidden min-[420px]:inline text-[10px] font-semibold tracking-[0.18em] uppercase text-[#142D4E]">
             Solutions
           </span>
         </div>
